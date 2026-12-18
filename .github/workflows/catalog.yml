@@ -1,0 +1,137 @@
+name: catalog
+
+# 按 topic 自动发现包仓库，打 dist、发 Release、生成 generated/packs.json，
+# 末尾单独 job 写 badge.json（成功 success / 失败 failed）。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - ".github/workflows/catalog.yml"
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover package repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/discover_repos.py --topic jrmd-pack --out sources.json
+
+      - name: Fetch package repos
+        run: python tools/fetch_sources.py --sources sources.json --dest _sources
+
+      - name: Build dist
+        run: python tools/build_catalog.py --sources sources.json --dist-dir dist --dist-only
+
+      - name: Commit dist if changed
+        run: |
+          git config user.name "jrmd-actions-bot"
+          git config user.email "jrmd-actions-bot@users.noreply.github.com"
+          git add -- dist
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): dist ${GITHUB_RUN_ID}"
+            git push origin HEAD:main
+          fi
+
+      - name: Build snapshot
+        run: |
+          python tools/build_catalog.py \
+            --sources sources.json \
+            --dist-dir dist \
+            --artifact-repo "${{ github.repository }}" \
+            --artifact-ref main \
+            --commit "$(git rev-parse HEAD)" \
+            --out generated/packs.json
+
+      - name: Commit snapshot if changed
+        run: |
+          git add -- generated/packs.json
+          if git diff --cached --quiet; then
+            echo "snapshot unchanged"
+          else
+            git config user.name "jrmd-actions-bot"
+            git config user.email "jrmd-actions-bot@users.noreply.github.com"
+            git commit -m "chore(catalog): snapshot ${GITHUB_RUN_ID}"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for zip in dist/*.zip; do
+            [ -e "$zip" ] || continue
+            name="$(basename "$zip")"
+            code="${name%.zip}"
+            code="${code##*-}"
+            if ! gh release view "$code" >/dev/null 2>&1; then
+              gh release create "$code" --target "$GITHUB_SHA" --title "packs $code" --notes "version_code $code"
+            fi
+            if gh release view "$code" --json assets --jq '.assets[].name' | grep -qxF "$name"; then
+              continue
+            fi
+            gh release upload "$code" "$zip"
+          done
+
+      - name: Notify Hub
+        env:
+          HUB_INGEST_URL: ${{ secrets.HUB_INGEST_URL }}
+          HUB_INGEST_HMAC: ${{ secrets.HUB_INGEST_HMAC }}
+        run: |
+          if [ -z "$HUB_INGEST_URL" ] || [ -z "$HUB_INGEST_HMAC" ]; then
+            echo "Hub ingest not configured, skip"
+            exit 0
+          fi
+          BODY="$(cat generated/packs.json)"
+          SIG="$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$HUB_INGEST_HMAC" -hex | sed 's/^.* //')"
+          curl -fsS -X POST "${HUB_INGEST_URL%/}/api/ingest/v1/packs" \
+            -H "Content-Type: application/json" \
+            -H "X-Signature-256: sha256=${SIG}" \
+            --data-binary @generated/packs.json
+
+  badge:
+    needs: build
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write badge
+        env:
+          RESULT: ${{ needs.build.result }}
+        run: |
+          if [ "$RESULT" = "success" ]; then
+            msg=success
+            color=brightgreen
+          else
+            msg=failed
+            color=red
+          fi
+          printf '{"schemaVersion":1,"label":"deploy","message":"%s","color":"%s"}\n' "$msg" "$color" > badge.json
+          git config user.name "jrmd-actions-bot"
+          git config user.email "jrmd-actions-bot@users.noreply.github.com"
+          git add -- badge.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): badge ${msg}"
+            git push origin HEAD:main
+          fi
