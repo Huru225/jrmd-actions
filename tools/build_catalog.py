@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""扫描 sources.json 里的包仓库，打确定性 zip 到 dist/，生成 generated/packs.json。
+"""扫描 sources.json 里的包仓库，生成索引 generated/packs.json 与收录状态 status/。
 
-只打包带 pack.json 的包目录；隐藏项、.godot、缓存、符号链接不进包。
-同一个 version_code 内容变化直接报错。"""
+本仓只存信息，不打包、不存任何二进制：
+- 包目录内容哈希（dir_hash）与宿主 PackValidate.compute_installed_hash 同口径，客户端装完比对。
+- 没声明 release_artifacts 的包给 codeload 整仓快照候选（commit 钉死，装时切出包目录）。
+- 声明了 release_artifacts 的包，产物在作者仓库的 Release 里，这里只展开 URL 并抓 sha256。
+"""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +15,7 @@ import os
 import re
 import sys
 import urllib.parse
-import zipfile
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,17 +23,25 @@ SCHEMA = 1
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$")
 SCAN_SKIP_DIRS = {".git", ".godot", "builds", "logs", "node_modules", "generated", "addons", "tools", ".staging"}
 PACK_SKIP_DIRS = {".godot", "__pycache__", "node_modules", ".git", ".staging"}
-SKIP_FILES = {"Thumbs.db", "desktop.ini", ".DS_Store"}
-SKIP_SUFFIXES = {".tmp", ".bak", ".pyc", ".log"}
 MAX_FILE_BYTES = 50 * 1024 * 1024
-FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
-def sha256_file(path: Path) -> str:
+def dir_hash(root: Path) -> str:
+    """相对路径 + 字节，排除 .uid/.import；顺序必须与宿主 walk_files 一致（排序后拼）。"""
+    rels = []
+    for base, dirs, files in os.walk(root, followlinks=False):
+        base_path = Path(base)
+        dirs[:] = sorted(d for d in dirs if d not in PACK_SKIP_DIRS and not (base_path / d).is_symlink())
+        for name in files:
+            p = base_path / name
+            if p.suffix.lower() in (".uid", ".import"):
+                continue
+            rels.append(p.relative_to(root).as_posix())
     h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
+    for rel in sorted(rels):
+        h.update((rel + "\n").encode("utf-8"))
+        h.update((root / rel).read_bytes())
+        h.update(b"\n")
     return h.hexdigest()
 
 
@@ -47,66 +58,68 @@ def find_pack_dirs(repo_root: Path) -> list[Path]:
     return found
 
 
-def collect_files(pack_dir: Path) -> list[tuple[str, Path]]:
-    out: list[tuple[str, Path]] = []
+def check_pack_tree(pack_dir: Path) -> None:
     for base, dirs, files in os.walk(pack_dir, followlinks=False):
         base_path = Path(base)
-        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in PACK_SKIP_DIRS)
         for d in dirs:
             if (base_path / d).is_symlink():
                 raise ValueError(f"不允许符号链接目录 {d}")
-        for name in sorted(files):
-            if name.startswith(".") or name in SKIP_FILES or Path(name).suffix.lower() in SKIP_SUFFIXES:
-                continue
+        for name in files:
             p = base_path / name
             if p.is_symlink():
                 raise ValueError(f"不允许符号链接 {p.relative_to(pack_dir).as_posix()}")
             if p.stat().st_size > MAX_FILE_BYTES:
                 raise ValueError(f"文件超过 50MB 上限 {p.relative_to(pack_dir).as_posix()}")
-            out.append((p.relative_to(pack_dir).as_posix(), p))
-    return out
 
 
-def write_zip(files: list[tuple[str, Path]], tmp: Path) -> None:
-    # stored：不依赖 zlib 版本，跨环境同内容得到同字节。
-    with zipfile.ZipFile(tmp, "w") as zf:
-        for rel, src in files:
-            zi = zipfile.ZipInfo(rel, date_time=FIXED_TIME)
-            zi.compress_type = zipfile.ZIP_STORED
-            zi.create_system = 3
-            zi.external_attr = 0o100644 << 16
-            zf.writestr(zi, src.read_bytes())
+def github_json(url: str, token: str) -> dict:
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
-def expand_artifacts(src_repo: str, manifest: dict, dist_dir: Path, errors: list[str]) -> dict:
+def release_asset_sha(repo: str, code: int, name: str, token: str) -> tuple[str, int]:
+    """去作者仓库的 Release 上找产物，下载一遍算 sha256（只在本机/CI 内存里过，不落仓）。"""
+    rel = github_json(f"https://api.github.com/repos/{repo}/releases/tags/{code}", token)
+    for asset in rel.get("assets", []):
+        if asset.get("name") != name:
+            continue
+        req = urllib.request.Request(asset["url"], headers={"Accept": "application/octet-stream"})
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        h = hashlib.sha256()
+        size = 0
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            for chunk in iter(lambda: resp.read(1 << 20), b""):
+                h.update(chunk)
+                size += len(chunk)
+        return h.hexdigest(), size
+    raise ValueError(f"Release {code} 里没有产物 {name}")
+
+
+def expand_artifacts(repo: str, manifest: dict, token: str, errors: list[str]) -> dict:
     raw = manifest.get("release_artifacts")
     if not raw:
         return {}
     if not isinstance(raw, dict):
-        errors.append(f"{src_repo}: release_artifacts 必须是 平台 -> 文件名 的对象")
+        errors.append(f"{repo}: release_artifacts 必须是 平台 -> 文件名 的对象")
         return {}
     code = int(manifest["version_code"])
     out = {}
     for platform, file in raw.items():
         if not isinstance(file, str) or not file or "/" in file or "\\" in file or ".." in file:
-            errors.append(f"{src_repo}: {platform} 的产物文件名不合法：{file!r}")
+            errors.append(f"{repo}: {platform} 的产物文件名不合法：{file!r}")
             continue
-        local = dist_dir / file
-        sha = None
-        size = 0
-        if local.is_file():
-            sha = sha256_file(local)
-            size = local.stat().st_size
-        elif (dist_dir / (file + ".sha256")).is_file():
-            txt = (dist_dir / (file + ".sha256")).read_text(encoding="utf-8").split()
-            if txt and re.fullmatch(r"[0-9a-fA-F]{64}", txt[0]):
-                sha = txt[0].lower()
-        if not sha:
-            errors.append(f"{src_repo}: 找不到产物 {file}")
+        try:
+            sha, size = release_asset_sha(repo, code, file, token)
+        except Exception as e:
+            errors.append(f"{repo}: {platform} 的产物取不到哈希：{e}")
             continue
         out[platform] = {
             "file": file,
-            "url": f"https://github.com/{src_repo}/releases/download/{code}/{urllib.parse.quote(file)}",
+            "url": f"https://github.com/{repo}/releases/download/{code}/{urllib.parse.quote(file)}",
             "sha256": sha,
             "size": size,
         }
@@ -116,27 +129,23 @@ def expand_artifacts(src_repo: str, manifest: dict, dist_dir: Path, errors: list
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default="sources.json")
-    ap.add_argument("--dist-dir", default="dist")
     ap.add_argument("--out", default="generated/packs.json")
-    ap.add_argument("--artifact-repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
-    ap.add_argument("--artifact-ref", default="main")
-    ap.add_argument("--commit", default="")
-    ap.add_argument("--dist-only", action="store_true")
+    ap.add_argument("--status-dir", default="status")
     args = ap.parse_args()
 
+    token = os.environ.get("GITHUB_TOKEN", "")
     sources = json.loads(Path(args.sources).read_text(encoding="utf-8"))
     if not sources:
         print("ERROR sources 为空", file=sys.stderr)
         return 1
-    dist_dir = Path(args.dist_dir)
-    dist_dir.mkdir(parents=True, exist_ok=True)
-    plans = []
-    seen_ids: dict[str, str] = {}
-    seen_out: set[str] = set()
     errors: list[str] = []
+    entries = []
+    seen_ids: dict[str, str] = {}
+    repo_packs: dict[str, list[str]] = {}
     for src in sources:
         repo = str(src.get("repo", ""))
         source_dir = Path(src.get("dir", ""))
+        repo_packs.setdefault(repo, [])
         if not repo or not source_dir.is_dir():
             errors.append(f"{repo or '?'}: 源目录不存在 {source_dir}")
             continue
@@ -144,8 +153,6 @@ def main() -> int:
             rel_dir = pack_dir.relative_to(source_dir).as_posix()
             try:
                 manifest_path = pack_dir / "pack.json"
-                if manifest_path.is_symlink():
-                    raise ValueError("pack.json 不允许符号链接")
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 if not isinstance(manifest, dict):
                     raise ValueError("pack.json 不是 JSON 对象")
@@ -157,19 +164,46 @@ def main() -> int:
                     raise ValueError(f"version_code 必须是正整数：{code!r}")
                 if pack_id in seen_ids:
                     raise ValueError(f"包 id 重复：{pack_id}（{seen_ids[pack_id]} 与 {repo}/{rel_dir}）")
-                slug = pack_id.replace(":", "__")
-                out_name = f"{slug}-{code}.zip"
-                if out_name in seen_out:
-                    raise ValueError(f"产物重名：{out_name}")
-                files = collect_files(pack_dir)
+                check_pack_tree(pack_dir)
                 seen_ids[pack_id] = f"{repo}/{rel_dir}"
-                seen_out.add(out_name)
-                plans.append({
-                    "repo": repo, "commit": str(src.get("commit", "")),
-                    "commit_time": str(src.get("commit_time", "")),
-                    "rel_dir": rel_dir, "pack_id": pack_id, "code": code,
-                    "slug": slug, "out_name": out_name, "manifest": manifest, "files": files,
+                content_sha = dir_hash(pack_dir)
+                commit = str(src.get("commit", ""))
+                artifacts = expand_artifacts(repo, manifest, token, errors)
+                if manifest.get("release_artifacts") and not artifacts:
+                    raise ValueError("release_artifacts 声明的产物没有全部展开")
+                if artifacts:
+                    downloads = [
+                        {"kind": "release", "url": art["url"], "sha256": art["sha256"], "size": art["size"]}
+                        for art in artifacts.values()
+                    ]
+                elif re.fullmatch(r"[0-9a-f]{7,40}", commit.lower()):
+                    # 整仓快照：sha256 留空，客户端用 entry.sha256（包目录哈希）在装完后比对
+                    downloads = [{
+                        "kind": "codeload",
+                        "url": f"https://codeload.github.com/{repo}/zip/{commit}",
+                        "sha256": "", "size": 0,
+                    }]
+                else:
+                    downloads = []
+                    errors.append(f"{repo}/{rel_dir}: 没有可用的下载来源（无 release_artifacts，commit 也不是哈希）")
+                entries.append({
+                    "pack_id": pack_id,
+                    "provider": "github",
+                    "repo": repo,
+                    "path": rel_dir,
+                    "ref": commit,
+                    "version_code": code,
+                    "version_name": str(manifest.get("version_name", "")),
+                    "version": str(manifest.get("version_name", "")),
+                    "source_updated_at": str(src.get("commit_time", "")),
+                    "source_commit": commit,
+                    "sha256": content_sha,
+                    "manifest": manifest,
+                    "release_artifacts": artifacts,
+                    "downloads": downloads,
+                    "page_url": "",
                 })
+                repo_packs[repo].append(pack_id)
             except Exception as e:
                 errors.append(f"{repo}/{rel_dir}: {e}")
     if errors:
@@ -177,93 +211,6 @@ def main() -> int:
             print(f"ERROR {e}", file=sys.stderr)
         return 1
 
-    tmps: list[tuple[Path, Path]] = []
-    try:
-        for plan in plans:
-            out_path = dist_dir / plan["out_name"]
-            tmp = out_path.with_name(out_path.name + ".tmp")
-            write_zip(plan["files"], tmp)
-            tmps.append((tmp, out_path))
-    except Exception as e:
-        for tmp, _ in tmps:
-            tmp.unlink(missing_ok=True)
-        print(f"ERROR 打包失败：{e}", file=sys.stderr)
-        return 1
-
-    diff_errors: list[str] = []
-    for tmp, out_path in tmps:
-        if out_path.exists() and out_path.read_bytes() != tmp.read_bytes():
-            diff_errors.append(f"{out_path.name} 已存在且内容不同；同一个 version_code 不能改内容，请升 version_code")
-    if diff_errors:
-        for tmp, _ in tmps:
-            tmp.unlink(missing_ok=True)
-        for e in diff_errors:
-            print(f"ERROR {e}", file=sys.stderr)
-        return 1
-    for tmp, out_path in tmps:
-        if out_path.exists():
-            tmp.unlink(missing_ok=True)
-        else:
-            tmp.replace(out_path)
-    for plan in plans:
-        out_path = dist_dir / plan["out_name"]
-        print(f"built {out_path.name} files={len(plan['files'])} size={out_path.stat().st_size}")
-
-    if args.dist_only:
-        print(f"OK packs={len(plans)} dist={dist_dir}")
-        return 0
-    if not args.artifact_repo:
-        print("ERROR 缺少 --artifact-repo", file=sys.stderr)
-        return 1
-    commit = args.commit or args.artifact_ref
-    base = args.artifact_repo
-    cwd = Path.cwd().resolve()
-    entries = []
-    for plan in plans:
-        out_path = dist_dir / plan["out_name"]
-        rel_artifact = out_path.resolve().relative_to(cwd).as_posix()
-        sha = sha256_file(out_path)
-        size = out_path.stat().st_size
-        code = plan["code"]
-        downloads = [
-            {
-                "kind": "jsdelivr",
-                "url": f"https://cdn.jsdelivr.net/gh/{base}@{args.artifact_ref}/{rel_artifact}",
-                "sha256": sha, "size": size,
-            },
-            {
-                "kind": "raw",
-                "url": f"https://raw.githubusercontent.com/{base}/{commit}/{rel_artifact}",
-                "sha256": sha, "size": size,
-            },
-            {
-                "kind": "release",
-                "url": f"https://github.com/{base}/releases/download/{code}/{plan['out_name']}",
-                "sha256": sha, "size": size,
-            },
-        ]
-        artifacts = expand_artifacts(plan["repo"], plan["manifest"], dist_dir, errors)
-        entries.append({
-            "pack_id": plan["pack_id"],
-            "provider": "github",
-            "repo": plan["repo"],
-            "path": plan["rel_dir"],
-            "ref": plan["commit"],
-            "version_code": code,
-            "version_name": str(plan["manifest"].get("version_name", "")),
-            "version": str(plan["manifest"].get("version_name", "")),
-            "source_updated_at": plan["commit_time"],
-            "source_commit": plan["commit"],
-            "sha256": sha,
-            "manifest": plan["manifest"],
-            "release_artifacts": artifacts,
-            "downloads": downloads,
-            "page_url": "",
-        })
-    if errors:
-        for e in errors:
-            print(f"ERROR {e}", file=sys.stderr)
-        return 1
     entries.sort(key=lambda e: (e["pack_id"], e["version_code"]))
     canonical = json.dumps(entries, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     snapshot = {
@@ -271,13 +218,31 @@ def main() -> int:
         "run_id": os.environ.get("GITHUB_RUN_ID", "") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
         "content_hash": hashlib.sha256(canonical).hexdigest(),
         "collected_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "snapshot_commit": commit,
+        "snapshot_commit": "",
         "entries": entries,
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {out_path} entries={len(entries)} content_hash={snapshot['content_hash'][:12]} errors=0")
+
+    status_dir = Path(args.status_dir)
+    status_dir.mkdir(parents=True, exist_ok=True)
+    for repo, packs in repo_packs.items():
+        if not repo:
+            continue
+        name = repo.replace("/", "__")
+        if packs:
+            message = f"{len(packs)} pack" if len(packs) == 1 else f"{len(packs)} packs"
+            badge = {"schemaVersion": 1, "label": "indexed", "message": message, "color": "blue"}
+        else:
+            badge = {"schemaVersion": 1, "label": "indexed", "message": "pending", "color": "lightgrey"}
+        (status_dir / f"{name}.json").write_text(json.dumps(badge, ensure_ascii=False) + "\n", encoding="utf-8")
+    # 本仓自己的徽章：索引里一共多少个包
+    (status_dir / "total.json").write_text(
+        json.dumps({"schemaVersion": 1, "label": "packs", "message": str(len(entries)), "color": "blue"}) + "\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {out_path} entries={len(entries)} content_hash={snapshot['content_hash'][:12]} repos={len(repo_packs)}")
     return 0
 
 

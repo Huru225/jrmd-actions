@@ -1,7 +1,7 @@
 name: catalog
 
-# 按 topic 自动发现包仓库，打 dist、发 Release、生成 generated/packs.json，
-# 末尾单独 job 写 badge.json（成功 success / 失败 failed）。
+# 按 topic 自动发现包仓库，只生成索引与收录状态；本仓不打包、不存任何二进制。
+# 末尾单独 job 写 badge.json（构建状态 success / failed）。
 
 on:
   push:
@@ -39,59 +39,22 @@ jobs:
       - name: Fetch package repos
         run: python tools/fetch_sources.py --sources sources.json --dest _sources
 
-      - name: Build dist
-        run: python tools/build_catalog.py --sources sources.json --dist-dir dist --dist-only
+      - name: Build index and status
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/build_catalog.py --sources sources.json --out generated/packs.json --status-dir status
 
-      - name: Commit dist if changed
+      - name: Commit index if changed
         run: |
           git config user.name "jrmd-actions-bot"
           git config user.email "jrmd-actions-bot@users.noreply.github.com"
-          git add -- dist
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(catalog): dist ${GITHUB_RUN_ID}"
-            git push origin HEAD:main
-          fi
-
-      - name: Build snapshot
-        run: |
-          python tools/build_catalog.py \
-            --sources sources.json \
-            --dist-dir dist \
-            --artifact-repo "${{ github.repository }}" \
-            --artifact-ref main \
-            --commit "$(git rev-parse HEAD)" \
-            --out generated/packs.json
-
-      - name: Commit snapshot if changed
-        run: |
-          git add -- generated/packs.json
+          git add -- generated status
           if git diff --cached --quiet; then
-            echo "snapshot unchanged"
+            echo "index unchanged"
           else
-            git config user.name "jrmd-actions-bot"
-            git config user.email "jrmd-actions-bot@users.noreply.github.com"
-            git commit -m "chore(catalog): snapshot ${GITHUB_RUN_ID}"
+            git commit -m "chore(catalog): index ${GITHUB_RUN_ID}"
             git push origin HEAD:main
           fi
-
-      - name: Publish releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          for zip in dist/*.zip; do
-            [ -e "$zip" ] || continue
-            name="$(basename "$zip")"
-            code="${name%.zip}"
-            code="${code##*-}"
-            if ! gh release view "$code" >/dev/null 2>&1; then
-              gh release create "$code" --target "$GITHUB_SHA" --title "packs $code" --notes "version_code $code"
-            fi
-            if gh release view "$code" --json assets --jq '.assets[].name' | grep -qxF "$name"; then
-              continue
-            fi
-            gh release upload "$code" "$zip"
-          done
 
       - name: Notify Hub
         env:

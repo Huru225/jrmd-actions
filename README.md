@@ -1,9 +1,19 @@
 # jrmd-actions
 
-《假人慢打》扩展包自动构建：按 GitHub topic `jrmd-pack` 搜索包仓库，读取 `pack.json`，打确定性 zip、发布 Release、生成快照并更新构建徽章。
+《假人慢打》扩展包索引流水线：按 GitHub topic `jrmd-pack` 自动发现包仓库，读取 `pack.json`，只生成索引与收录状态。
+
+本仓**只存信息**，不打包、不存 zip，也不发 Release；安装用的文件按包自己的声明走（仓库文件走 codeload 整仓快照，声明 `release_artifacts` 的走作者仓库的 Release 附件）。
 
 [![deploy](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FHuru225%2Fjrmd-actions%2Fmain%2Fbadge.json)](https://github.com/Huru225/jrmd-actions/actions)
+[![packs](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FHuru225%2Fjrmd-actions%2Fmain%2Fstatus%2Ftotal.json)](generated/packs.json)
 
-- 包仓库只需打 topic `jrmd-pack`：`packs/<目录>/pack.json`
-- 快照：`https://raw.githubusercontent.com/Huru225/jrmd-actions/main/generated/packs.json`
+- 包仓库只需打 topic `jrmd-pack`，包放在 `packs/<目录>/pack.json`
+- 索引：`generated/packs.json`（条目带包目录哈希，客户端装完比对）
+- 收录状态：`status/<owner>__<repo>.json`，给包仓库 README 做徽章
 - 流水线：`.github/workflows/catalog.yml`（本仓 push / 每 6 小时 / 手动）
+
+包仓库徽章（把 `OWNER__REPO` 换成自己的）：
+
+```markdown
+[![indexed](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FHuru225%2Fjrmd-actions%2Fmain%2Fstatus%2FOWNER__REPO.json)](https://github.com/Huru225/jrmd-actions)
+```
