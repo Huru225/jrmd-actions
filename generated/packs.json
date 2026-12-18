@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "20261218T121136Z",
-  "content_hash": "5c7b0ddf64193ff389d77caec00b2d5f66a96b66d0abd3ccb7a40f4d155ade93",
-  "collected_at": "2026-12-18T12:11:36Z",
+  "run_id": "50292807202",
+  "content_hash": "2675e7789018073fbc279116459a2902e19263088effceb1794c1e2cee83045b",
+  "collected_at": "2026-12-18T12:13:04Z",
   "snapshot_commit": "",
   "entries": [
     {
@@ -14,7 +14,7 @@
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
-      "source_updated_at": "2026-12-18T00:00:00+08:00",
+      "source_updated_at": "2026-12-18T20:11:05+08:00",
       "source_commit": "8fe3f8897781fa2db8e5699ef5e1baca0d3fc0ab",
       "sha256": "4f614c8bbadb7149e5277b4c2261aac28e4a48f89200e1d2400e5c2d5761e406",
       "manifest": {
