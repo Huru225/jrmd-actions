@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "run_id": "50281061830",
-  "content_hash": "949c101d1bee8fa27e0898f2fc99be2bb8966ef6a125d04248fb91c08136e71e",
-  "collected_at": "2026-12-18T10:58:51Z",
-  "snapshot_commit": "b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1",
+  "run_id": "50281303440",
+  "content_hash": "3ad1b8526998817837472889ba0ecf9f8beec477715c2597a3921b58c15b81d6",
+  "collected_at": "2026-12-18T11:00:24Z",
+  "snapshot_commit": "38ed02654755246f3ecc1a2fa062a578a1f25d39",
   "entries": [
     {
       "pack_id": "huru:kihan_ported",
@@ -53,7 +53,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/huru__kihan_ported-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/huru__kihan_ported-1.zip",
           "sha256": "f78852ca821850fee28c5e574aa1f543292d90af136fc062b92dd58220e2d579",
           "size": 38579
         },
@@ -106,7 +106,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/huru__net-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/huru__net-1.zip",
           "sha256": "7556f68704ee70a1446c81bd76b29cfcf4eb69bcda57f5b193d8b345a57e458f",
           "size": 160990
         },
@@ -163,7 +163,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/huru__settlement-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/huru__settlement-1.zip",
           "sha256": "7c5c2a39576a86b4ae326af24e686da7f34d8809857a088f3e2fc45daab98a75",
           "size": 8803
         },
@@ -216,7 +216,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/huru__talk-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/huru__talk-1.zip",
           "sha256": "ec2f2c5832a4077c6d12ba8d0546967e83e7a44682387fb02d5f517da1a3aaa3",
           "size": 73355
         },
@@ -273,7 +273,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/huru__ufe-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/huru__ufe-1.zip",
           "sha256": "2c72c56b58e2d2bb3263c6bd336fa83822168c55e3f5a8e9d99e05b115d0fb52",
           "size": 35748
         },
@@ -335,7 +335,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/tessera__shards-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/tessera__shards-1.zip",
           "sha256": "568fb940e361d42610844babfd86cf2d885a1a648786e9e50d77c6e57ff8ee16",
           "size": 209626
         },
@@ -396,7 +396,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/yukariender__tanqiang-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/yukariender__tanqiang-1.zip",
           "sha256": "8599d215758cd429b47383defcf8799df1d607a28dd6611e762ad608b6c797a4",
           "size": 7322
         },
@@ -449,7 +449,7 @@
         },
         {
           "kind": "raw",
-          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/b6b2dfdc13fd087d669a85f0ed85a4bb105c1db1/dist/yukariender__zhipei-1.zip",
+          "url": "https://raw.githubusercontent.com/Huru225/jrmd-actions/38ed02654755246f3ecc1a2fa062a578a1f25d39/dist/yukariender__zhipei-1.zip",
           "sha256": "1ad8d7bcba26babb0f3f42787b0eb340ec8a9d41fcec50cec6d50b982b37be9f",
           "size": 2746
         },
