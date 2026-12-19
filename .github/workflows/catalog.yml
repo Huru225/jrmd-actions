@@ -67,7 +67,7 @@ jobs:
           fi
           # 对文件原始字节签名；不要先 $(cat) 再 --data-binary @file，尾部换行会被剥掉导致 HMAC 不一致
           SIG="$(openssl dgst -sha256 -hmac "$HUB_INGEST_HMAC" -hex < generated/packs.json | sed 's/^.* //')"
-          # Hub 失败只告警：catalog 仓库的快照才是权威，客户端会退到它
+          # Hub 失败只告警：catalog 仓库的快照才是权威，客户端会退到它，下次运行再推
           CODE="$(curl -sS --max-time 30 -o /tmp/hub_ingest.out -w '%{http_code}' -X POST "${HUB_INGEST_URL%/}/api/ingest/v1/packs" \
             -H "Content-Type: application/json" \
             -H "X-Signature-256: sha256=${SIG}" \
