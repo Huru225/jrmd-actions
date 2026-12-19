@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "50480991518",
-  "content_hash": "8b71500e1c22a5ac799a250ef0c1aa354de37e9da1404a315d569067beef4517",
-  "collected_at": "2026-12-19T11:19:59Z",
+  "run_id": "50481820418",
+  "content_hash": "150e98dc172b8761c4a67d7528498b0e744e154630a78063479e6b00623e6c66",
+  "collected_at": "2026-12-19T11:28:45Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -30,13 +30,13 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_duel",
-      "ref": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "ref": "7b9f32345a307aef955422f4d40723ce45de6e12",
       "version_code": 2,
       "version_name": "1.0.1",
       "version": "1.0.1",
-      "source_updated_at": "2026-12-19T19:09:14+08:00",
-      "source_commit": "fa13003f3128812087798c739295eb97f7f3edc7",
-      "sha256": "6f131dbb7d8fc074bedb72c42b0ab72ca023ebd7afb9a8b224b4d5e543df60c4",
+      "source_updated_at": "2026-12-19T19:27:50+08:00",
+      "source_commit": "7b9f32345a307aef955422f4d40723ce45de6e12",
+      "sha256": "e93df7c0ffba5362f883cda2fa821f5094db55e391050c2539fc653c27e64db3",
       "manifest": {
         "id": "huru:duel",
         "name": "决斗场",
@@ -46,11 +46,11 @@
         "credits": [
           {
             "name": "KiHan",
-            "role": "原作素材（提取）"
+            "role": "场景素材原作"
           },
           {
             "name": "Huru225",
-            "role": "Godot 移植与舞台封装"
+            "role": "Godot 移植与封装"
           }
         ],
         "version_code": 2,
@@ -75,7 +75,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/fa13003f3128812087798c739295eb97f7f3edc7",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/7b9f32345a307aef955422f4d40723ce45de6e12",
           "sha256": "",
           "size": 0
         }
@@ -87,12 +87,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "ref": "7b9f32345a307aef955422f4d40723ce45de6e12",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
-      "source_updated_at": "2026-12-19T19:09:14+08:00",
-      "source_commit": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "source_updated_at": "2026-12-19T19:27:50+08:00",
+      "source_commit": "7b9f32345a307aef955422f4d40723ce45de6e12",
       "sha256": "76cb0930378e62a19584a8945bc46a4a3180f0750dfdcf0b37e1f2ffdcb2ea67",
       "manifest": {
         "id": "huru:settlement",
@@ -123,7 +123,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/fa13003f3128812087798c739295eb97f7f3edc7",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/7b9f32345a307aef955422f4d40723ce45de6e12",
           "sha256": "",
           "size": 0
         }
