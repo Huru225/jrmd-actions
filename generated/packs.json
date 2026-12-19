@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "50481820418",
-  "content_hash": "150e98dc172b8761c4a67d7528498b0e744e154630a78063479e6b00623e6c66",
-  "collected_at": "2026-12-19T11:28:45Z",
+  "run_id": "50484619945",
+  "content_hash": "f213560864fca961552f0181c5d2c456a630d0b836cd62c76f86cdc27369cf87",
+  "collected_at": "2026-12-19T11:59:44Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -11,7 +11,7 @@
       "recommended_parent": "res://stages",
       "count": 1,
       "packs": [
-        "huru:duel"
+        "huru_stage:duel"
       ]
     },
     {
@@ -26,83 +26,26 @@
   ],
   "entries": [
     {
-      "pack_id": "huru:duel",
-      "provider": "github",
-      "repo": "Huru225/jrmd-packs",
-      "path": "packs/huru_duel",
-      "ref": "7b9f32345a307aef955422f4d40723ce45de6e12",
-      "version_code": 2,
-      "version_name": "1.0.1",
-      "version": "1.0.1",
-      "source_updated_at": "2026-12-19T19:27:50+08:00",
-      "source_commit": "7b9f32345a307aef955422f4d40723ce45de6e12",
-      "sha256": "e93df7c0ffba5362f883cda2fa821f5094db55e391050c2539fc653c27e64db3",
-      "manifest": {
-        "id": "huru:duel",
-        "name": "决斗场",
-        "authors": [
-          "Huru225"
-        ],
-        "credits": [
-          {
-            "name": "KiHan",
-            "role": "场景素材原作"
-          },
-          {
-            "name": "Huru225",
-            "role": "Godot 移植与封装"
-          }
-        ],
-        "version_code": 2,
-        "version_name": "1.0.1",
-        "description": "多层视差背景的决斗场舞台；素材提取自 KiHan，Huru225 移植到 Godot；安装后加入随机选图池",
-        "abi": 1,
-        "types": [
-          "stage"
-        ],
-        "market": {
-          "cover": "bg.png"
-        },
-        "provides": {
-          "huru:duel_stage": {
-            "slot": "stage",
-            "path": "duel.tscn"
-          }
-        },
-        "optional": true
-      },
-      "release_artifacts": {},
-      "downloads": [
-        {
-          "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/7b9f32345a307aef955422f4d40723ce45de6e12",
-          "sha256": "",
-          "size": 0
-        }
-      ],
-      "page_url": ""
-    },
-    {
       "pack_id": "huru:settlement",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "7b9f32345a307aef955422f4d40723ce45de6e12",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-19T19:27:50+08:00",
-      "source_commit": "7b9f32345a307aef955422f4d40723ce45de6e12",
-      "sha256": "76cb0930378e62a19584a8945bc46a4a3180f0750dfdcf0b37e1f2ffdcb2ea67",
+      "ref": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "version_code": 2,
+      "version_name": "1.0.1",
+      "version": "1.0.1",
+      "source_updated_at": "2026-12-19T19:58:40+08:00",
+      "source_commit": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "sha256": "8c70082247b7e92ad9b86b04698b2dd438e7d9445274653a75ea42d57d591973",
       "manifest": {
         "id": "huru:settlement",
         "name": "自定义结算",
         "authors": [
           "Huru225"
         ],
-        "version_code": 1,
-        "version_name": "1.0.0",
-        "description": "在任意时刻直接结算本回合，胜方与击杀者可自选；走引擎既有的回合收尾路径，继承与换人顺序与正常判定一致",
+        "version_code": 2,
+        "version_name": "1.0.1",
+        "description": "任意时刻直接结算本回合",
         "abi": 1,
         "types": [
           "block"
@@ -123,7 +66,64 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/7b9f32345a307aef955422f4d40723ce45de6e12",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_id": "huru_stage:duel",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/huru_duel",
+      "ref": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "version_code": 3,
+      "version_name": "1.0.2",
+      "version": "1.0.2",
+      "source_updated_at": "2026-12-19T19:58:40+08:00",
+      "source_commit": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
+      "manifest": {
+        "id": "huru_stage:duel",
+        "name": "决斗场",
+        "authors": [
+          "Huru225"
+        ],
+        "credits": [
+          {
+            "name": "KiHan",
+            "role": "场景素材原作"
+          },
+          {
+            "name": "Huru225",
+            "role": "移植与封装"
+          }
+        ],
+        "version_code": 3,
+        "version_name": "1.0.2",
+        "description": "KiHan 经典舞台",
+        "abi": 1,
+        "types": [
+          "stage"
+        ],
+        "market": {
+          "cover": "bg.png"
+        },
+        "provides": {
+          "huru_stage:duel_stage": {
+            "slot": "stage",
+            "path": "duel.tscn"
+          }
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/00d35baa009ddc88e1fca8b35ef0c93b909237c3",
           "sha256": "",
           "size": 0
         }

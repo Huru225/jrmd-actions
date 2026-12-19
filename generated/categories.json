@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-19T11:28:45Z",
-  "content_hash": "8be9e76e99e0911e5006bf07b56e2f3f4a0cb47b9ca34f8843fa3d3bee29def4",
+  "collected_at": "2026-12-19T11:59:44Z",
+  "content_hash": "4886aa47a42b1e44fd7e6360f97f2ce94ec72542e6983572a59cf92e7c318895",
   "categories": [
     {
       "id": "stage",
@@ -9,7 +9,7 @@
       "recommended_parent": "res://stages",
       "count": 1,
       "packs": [
-        "huru:duel"
+        "huru_stage:duel"
       ]
     },
     {
