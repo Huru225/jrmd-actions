@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "50514436155",
-  "content_hash": "a567c5141a83ff8169c06bd6e1ee7410968857059a1445c4798c317c21ca7f09",
-  "collected_at": "2026-12-19T17:00:38Z",
+  "run_id": "50540540449",
+  "content_hash": "27a49c09c252d12705049add56ed8a74532c5584d9f12a7e737036f132dfd195",
+  "collected_at": "2026-12-19T21:14:37Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -48,12 +48,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "38df240894ba731b936c0b8eead6c6d1aba291bb",
+      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
       "version_code": 2,
       "version_name": "1.0.1",
       "version": "1.0.1",
       "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "38df240894ba731b936c0b8eead6c6d1aba291bb",
+      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
       "sha256": "8c70082247b7e92ad9b86b04698b2dd438e7d9445274653a75ea42d57d591973",
       "manifest": {
         "id": "huru:settlement",
@@ -84,7 +84,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/38df240894ba731b936c0b8eead6c6d1aba291bb",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
           "sha256": "",
           "size": 0
         }
@@ -96,13 +96,13 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/daliwang",
-      "ref": "38df240894ba731b936c0b8eead6c6d1aba291bb",
+      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
-      "source_updated_at": "2026-12-19T22:28:16+08:00",
-      "source_commit": "38df240894ba731b936c0b8eead6c6d1aba291bb",
-      "sha256": "51792eb2fc0703049ee2bfc2cd4fe66ef51fad2e95c23cc7d70d1a59c18120b8",
+      "source_updated_at": "2026-12-20T01:53:25+08:00",
+      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
+      "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
       "manifest": {
         "id": "huru_entity:daliwang",
         "name": "大力王",
@@ -111,7 +111,7 @@
         ],
         "version_code": 1,
         "version_name": "1.0.0",
-        "description": "大力王角色包",
+        "description": "大力王人物包",
         "abi": 1,
         "format": 1,
         "types": [
@@ -127,7 +127,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/38df240894ba731b936c0b8eead6c6d1aba291bb",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
           "sha256": "",
           "size": 0
         }
@@ -139,12 +139,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_duel",
-      "ref": "38df240894ba731b936c0b8eead6c6d1aba291bb",
+      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "38df240894ba731b936c0b8eead6c6d1aba291bb",
+      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
       "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
       "manifest": {
         "id": "huru_stage:duel",
@@ -184,7 +184,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/38df240894ba731b936c0b8eead6c6d1aba291bb",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
           "sha256": "",
           "size": 0
         }
