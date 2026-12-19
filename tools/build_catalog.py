@@ -23,7 +23,7 @@ SCHEMA = 1
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$")
 SCAN_SKIP_DIRS = {".git", ".godot", "builds", "logs", "node_modules", "generated", "addons", "tools", ".staging"}
 PACK_SKIP_DIRS = {".godot", "__pycache__", "node_modules", ".git", ".staging"}
-MAX_FILE_BYTES = 50 * 1024 * 1024
+MAX_FILE_BYTES = 50 * 1024 * 1024  # 与 GitHub 单文件硬限一致
 
 
 def dir_hash(root: Path) -> str:
