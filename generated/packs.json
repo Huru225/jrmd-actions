@@ -1,21 +1,65 @@
 {
   "schema": 1,
-  "run_id": "50453049780",
-  "content_hash": "2675e7789018073fbc279116459a2902e19263088effceb1794c1e2cee83045b",
-  "collected_at": "2026-12-19T06:13:37Z",
+  "run_id": "50472551688",
+  "content_hash": "1fbdbeeaa8e136bfa559c0804b5e11489dca1cced29db3d1b98984e9f25ab574",
+  "collected_at": "2026-12-19T09:47:32Z",
   "snapshot_commit": "",
   "entries": [
+    {
+      "pack_id": "huru:duel",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/huru_duel",
+      "ref": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-19T17:46:35+08:00",
+      "source_commit": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+      "sha256": "e4e575cabd5e26dee62d154deae2ffb5d763e6370b8333be0998b212d02f8713",
+      "manifest": {
+        "id": "huru:duel",
+        "name": "决斗场",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "多层视差背景的决斗场舞台，自带背景音乐；安装后加入随机选图池",
+        "abi": 1,
+        "types": [
+          "stage"
+        ],
+        "provides": {
+          "huru:duel_stage": {
+            "slot": "stage",
+            "path": "duel.tscn"
+          }
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
     {
       "pack_id": "huru:settlement",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "8fe3f8897781fa2db8e5699ef5e1baca0d3fc0ab",
+      "ref": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
-      "source_updated_at": "2026-12-18T20:11:05+08:00",
-      "source_commit": "8fe3f8897781fa2db8e5699ef5e1baca0d3fc0ab",
+      "source_updated_at": "2026-12-19T17:46:35+08:00",
+      "source_commit": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
       "sha256": "4f614c8bbadb7149e5277b4c2261aac28e4a48f89200e1d2400e5c2d5761e406",
       "manifest": {
         "id": "huru:settlement",
@@ -43,7 +87,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8fe3f8897781fa2db8e5699ef5e1baca0d3fc0ab",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
           "sha256": "",
           "size": 0
         }
