@@ -1,35 +1,68 @@
 {
   "schema": 1,
-  "run_id": "50472551688",
-  "content_hash": "1fbdbeeaa8e136bfa559c0804b5e11489dca1cced29db3d1b98984e9f25ab574",
-  "collected_at": "2026-12-19T09:47:32Z",
+  "run_id": "50480991518",
+  "content_hash": "8b71500e1c22a5ac799a250ef0c1aa354de37e9da1404a315d569067beef4517",
+  "collected_at": "2026-12-19T11:19:59Z",
   "snapshot_commit": "",
+  "categories": [
+    {
+      "id": "stage",
+      "label": "舞台",
+      "recommended_parent": "res://stages",
+      "count": 1,
+      "packs": [
+        "huru:duel"
+      ]
+    },
+    {
+      "id": "block",
+      "label": "积木",
+      "recommended_parent": "res://plugins",
+      "count": 1,
+      "packs": [
+        "huru:settlement"
+      ]
+    }
+  ],
   "entries": [
     {
       "pack_id": "huru:duel",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_duel",
-      "ref": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-19T17:46:35+08:00",
-      "source_commit": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
-      "sha256": "e4e575cabd5e26dee62d154deae2ffb5d763e6370b8333be0998b212d02f8713",
+      "ref": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "version_code": 2,
+      "version_name": "1.0.1",
+      "version": "1.0.1",
+      "source_updated_at": "2026-12-19T19:09:14+08:00",
+      "source_commit": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "sha256": "6f131dbb7d8fc074bedb72c42b0ab72ca023ebd7afb9a8b224b4d5e543df60c4",
       "manifest": {
         "id": "huru:duel",
         "name": "决斗场",
         "authors": [
           "Huru225"
         ],
-        "version_code": 1,
-        "version_name": "1.0.0",
-        "description": "多层视差背景的决斗场舞台，自带背景音乐；安装后加入随机选图池",
+        "credits": [
+          {
+            "name": "KiHan",
+            "role": "原作素材（提取）"
+          },
+          {
+            "name": "Huru225",
+            "role": "Godot 移植与舞台封装"
+          }
+        ],
+        "version_code": 2,
+        "version_name": "1.0.1",
+        "description": "多层视差背景的决斗场舞台；素材提取自 KiHan，Huru225 移植到 Godot；安装后加入随机选图池",
         "abi": 1,
         "types": [
           "stage"
         ],
+        "market": {
+          "cover": "bg.png"
+        },
         "provides": {
           "huru:duel_stage": {
             "slot": "stage",
@@ -42,7 +75,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/fa13003f3128812087798c739295eb97f7f3edc7",
           "sha256": "",
           "size": 0
         }
@@ -54,13 +87,13 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+      "ref": "fa13003f3128812087798c739295eb97f7f3edc7",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
-      "source_updated_at": "2026-12-19T17:46:35+08:00",
-      "source_commit": "46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
-      "sha256": "4f614c8bbadb7149e5277b4c2261aac28e4a48f89200e1d2400e5c2d5761e406",
+      "source_updated_at": "2026-12-19T19:09:14+08:00",
+      "source_commit": "fa13003f3128812087798c739295eb97f7f3edc7",
+      "sha256": "76cb0930378e62a19584a8945bc46a4a3180f0750dfdcf0b37e1f2ffdcb2ea67",
       "manifest": {
         "id": "huru:settlement",
         "name": "自定义结算",
@@ -71,6 +104,9 @@
         "version_name": "1.0.0",
         "description": "在任意时刻直接结算本回合，胜方与击杀者可自选；走引擎既有的回合收尾路径，继承与换人顺序与正常判定一致",
         "abi": 1,
+        "types": [
+          "block"
+        ],
         "provides": {
           "huru:settle_round": {
             "slot": "block",
@@ -87,7 +123,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/46b3a55efb4bff3a812bd31c94e4681e4c4d41bb",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/fa13003f3128812087798c739295eb97f7f3edc7",
           "sha256": "",
           "size": 0
         }
