@@ -2,6 +2,7 @@ name: catalog
 
 # 按 topic 自动发现包仓库，只生成索引与收录状态；本仓不打包、不存任何二进制。
 # 末尾单独 job 写 badge.json（构建状态 success / failed）。
+# 包仓库改动不直接触发本仓，靠定时任务或手动 workflow_dispatch 重索引。
 
 on:
   push:
