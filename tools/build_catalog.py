@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -27,12 +28,13 @@ PACK_SKIP_DIRS = {".godot", "__pycache__", "node_modules", ".git", ".staging"}
 IGNORE_FILE = ".jrmdignore"
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 与 GitHub 单文件硬限一致
 TYPE_LABELS = {
-    "stage": "舞台", "character": "角色", "effect": "特效", "ui": "界面",
-    "audio": "音频", "block": "积木", "component": "组件", "plugin": "插件",
+    "stage": "舞台", "entity": "实体", "character": "人物", "effect": "特效", "ui": "界面",
+    "audio": "音频", "component": "组件", "plugin": "插件",
     "rules": "规则", "tool": "工具", "content": "内容", "other": "其他",
 }
+TYPE_PARENTS = {"character": "entity"}
 TYPE_ORDER = list(TYPE_LABELS)
-TYPE_INSTALL_PARENTS = {"stage": "res://stages"}
+TYPE_INSTALL_PARENTS = {"stage": "res://stages", "character": "res://content/entities"}
 DEFAULT_INSTALL_PARENT = "res://plugins"
 TYPE_TOKEN_RE = re.compile(r"^[a-z0-9_.-]{1,64}$")
 
@@ -52,6 +54,8 @@ def types_from_manifest(manifest: dict) -> list[str]:
         if isinstance(raw, list):
             for v in raw:
                 t = clean_type_token(v)
+                if t == "block":
+                    t = "plugin"
                 if t and t not in out:
                     out.append(t)
         if out:
@@ -60,7 +64,7 @@ def types_from_manifest(manifest: dict) -> list[str]:
     if isinstance(provides, dict):
         for entry in provides.values():
             slot = str(entry.get("slot", "")).strip().lower() if isinstance(entry, dict) else ""
-            mapped = slot if slot in ("stage", "block", "component") else ("plugin" if slot in ("service", "hook", "interface") else "")
+            mapped = slot if slot in ("stage", "component") else ("plugin" if slot in ("block", "service", "hook", "interface") else "")
             if mapped and mapped not in out:
                 out.append(mapped)
     return out or ["other"]
@@ -79,9 +83,14 @@ def build_categories(entries: list[dict]) -> list[dict]:
     cats = []
     for cid in sorted(by_id, key=lambda c: (order.get(c, len(TYPE_ORDER)), c)):
         packs = sorted(by_id[cid])
+        label_text = label(cid)
+        parent = TYPE_PARENTS.get(cid, "")
         cats.append({
             "id": cid,
-            "label": label(cid),
+            "label": label_text,
+            "parent": parent,
+            "parent_label": TYPE_LABELS.get(parent, parent) if parent else "",
+            "path_label": f"{TYPE_LABELS.get(parent, parent)} / {label_text}" if parent else label_text,
             "recommended_parent": TYPE_INSTALL_PARENTS.get(cid, DEFAULT_INSTALL_PARENT),
             "count": len(packs),
             "packs": packs,
@@ -256,6 +265,33 @@ def github_json(url: str, token: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def folder_commit_time_local(source_dir: Path, rel_dir: str) -> str:
+    if not (source_dir / ".git").exists():
+        return ""
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(source_dir), "log", "-1", "--format=%cI", "--", rel_dir],
+            stderr=subprocess.DEVNULL, timeout=10,
+        )
+        return out.decode("utf-8", "replace").strip()
+    except Exception:
+        return ""
+
+
+def folder_commit_time_github(repo: str, rel_dir: str, token: str) -> str:
+    """取仓库里该包目录最后一次提交时间，而不是整仓最后一次提交。"""
+    url = f"https://api.github.com/repos/{repo}/commits?path={urllib.parse.quote(rel_dir)}&per_page=1"
+    try:
+        commits = github_json(url, token)
+        if isinstance(commits, list) and commits:
+            commit = commits[0].get("commit", {}) if isinstance(commits[0], dict) else {}
+            when = commit.get("committer") or commit.get("author") or {}
+            return str(when.get("date", "") or "")
+    except Exception as e:
+        print(f"WARN {repo}/{rel_dir}: folder commit time failed: {e}", file=sys.stderr)
+    return ""
+
+
 def release_asset_sha(repo: str, code: int, name: str, token: str) -> tuple[str, int]:
     """去作者仓库的 Release 上找产物，下载一遍算 sha256（只在本机/CI 内存里过，不落仓）。"""
     rel = github_json(f"https://api.github.com/repos/{repo}/releases/tags/{code}", token)
@@ -319,6 +355,7 @@ def main() -> int:
     entries = []
     seen_ids: dict[str, str] = {}
     repo_packs: dict[str, list[str]] = {}
+    folder_times: dict[tuple[str, str], str] = {}
     for src in sources:
         repo = str(src.get("repo", ""))
         source_dir = Path(src.get("dir", ""))
@@ -345,6 +382,13 @@ def main() -> int:
                 seen_ids[pack_id] = f"{repo}/{rel_dir}"
                 content_sha = dir_hash(pack_dir)
                 commit = str(src.get("commit", ""))
+                time_key = (repo, rel_dir)
+                if time_key not in folder_times:
+                    folder_times[time_key] = (
+                        folder_commit_time_local(source_dir, rel_dir)
+                        or folder_commit_time_github(repo, rel_dir, token)
+                    )
+                source_updated_at = folder_times[time_key] or str(src.get("commit_time", ""))
                 artifacts = expand_artifacts(repo, manifest, token, errors)
                 if manifest.get("release_artifacts") and not artifacts:
                     raise ValueError("release_artifacts 声明的产物没有全部展开")
@@ -372,7 +416,7 @@ def main() -> int:
                     "version_code": code,
                     "version_name": str(manifest.get("version_name", "")),
                     "version": str(manifest.get("version_name", "")),
-                    "source_updated_at": str(src.get("commit_time", "")),
+                    "source_updated_at": source_updated_at,
                     "source_commit": commit,
                     "sha256": content_sha,
                     "manifest": manifest,
