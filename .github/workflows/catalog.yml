@@ -42,7 +42,7 @@ jobs:
       - name: Build index and status
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/build_catalog.py --sources sources.json --out generated/packs.json --status-dir status
+        run: python tools/build_catalog.py --sources sources.json --out generated/packs.json --categories-out generated/categories.json --status-dir status
 
       - name: Commit index if changed
         run: |
