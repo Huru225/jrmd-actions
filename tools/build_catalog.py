@@ -24,6 +24,67 @@ ID_RE = re.compile(r"^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$")
 SCAN_SKIP_DIRS = {".git", ".godot", "builds", "logs", "node_modules", "generated", "addons", "tools", ".staging"}
 PACK_SKIP_DIRS = {".godot", "__pycache__", "node_modules", ".git", ".staging"}
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 与 GitHub 单文件硬限一致
+TYPE_LABELS = {
+    "stage": "舞台", "character": "角色", "effect": "特效", "ui": "界面",
+    "audio": "音频", "block": "积木", "component": "组件", "plugin": "插件",
+    "rules": "规则", "tool": "工具", "content": "内容", "other": "其他",
+}
+TYPE_ORDER = list(TYPE_LABELS)
+TYPE_INSTALL_PARENTS = {"stage": "res://stages"}
+DEFAULT_INSTALL_PARENT = "res://plugins"
+TYPE_TOKEN_RE = re.compile(r"^[a-z0-9_.-]{1,64}$")
+
+
+def clean_type_token(raw) -> str:
+    if not isinstance(raw, str):
+        return ""
+    t = raw.strip().lower()
+    return t if TYPE_TOKEN_RE.fullmatch(t) else ""
+
+
+def types_from_manifest(manifest: dict) -> list[str]:
+    """分类口径与宿主 pack_manifest.gd、Hub store.php 一致：types -> runtime_kinds -> provides 槽位 -> other。"""
+    out: list[str] = []
+    for field in ("types", "runtime_kinds"):
+        raw = manifest.get(field)
+        if isinstance(raw, list):
+            for v in raw:
+                t = clean_type_token(v)
+                if t and t not in out:
+                    out.append(t)
+        if out:
+            return out
+    provides = manifest.get("provides")
+    if isinstance(provides, dict):
+        for entry in provides.values():
+            slot = str(entry.get("slot", "")).strip().lower() if isinstance(entry, dict) else ""
+            mapped = slot if slot in ("stage", "block", "component") else ("plugin" if slot in ("service", "hook", "interface") else "")
+            if mapped and mapped not in out:
+                out.append(mapped)
+    return out or ["other"]
+
+
+def build_categories(entries: list[dict]) -> list[dict]:
+    by_id: dict[str, set[str]] = {}
+    for e in entries:
+        for cid in types_from_manifest(e.get("manifest", {})):
+            by_id.setdefault(cid, set()).add(str(e["pack_id"]))
+    order = {cid: i for i, cid in enumerate(TYPE_ORDER)}
+
+    def label(cid: str) -> str:
+        return TYPE_LABELS.get(cid, "其他")
+
+    cats = []
+    for cid in sorted(by_id, key=lambda c: (order.get(c, len(TYPE_ORDER)), c)):
+        packs = sorted(by_id[cid])
+        cats.append({
+            "id": cid,
+            "label": label(cid),
+            "recommended_parent": TYPE_INSTALL_PARENTS.get(cid, DEFAULT_INSTALL_PARENT),
+            "count": len(packs),
+            "packs": packs,
+        })
+    return cats
 
 
 def dir_hash(root: Path) -> str:
@@ -130,6 +191,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default="sources.json")
     ap.add_argument("--out", default="generated/packs.json")
+    ap.add_argument("--categories-out", default="generated/categories.json")
     ap.add_argument("--status-dir", default="status")
     args = ap.parse_args()
 
@@ -212,18 +274,32 @@ def main() -> int:
         return 1
 
     entries.sort(key=lambda e: (e["pack_id"], e["version_code"]))
+    categories = build_categories(entries)
     canonical = json.dumps(entries, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    collected_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     snapshot = {
         "schema": SCHEMA,
         "run_id": os.environ.get("GITHUB_RUN_ID", "") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
         "content_hash": hashlib.sha256(canonical).hexdigest(),
-        "collected_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "collected_at": collected_at,
         "snapshot_commit": "",
+        "categories": categories,
         "entries": entries,
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    cat_canonical = json.dumps(categories, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    cat_index = {
+        "schema": 1,
+        "collected_at": collected_at,
+        "content_hash": hashlib.sha256(cat_canonical).hexdigest(),
+        "categories": categories,
+    }
+    cat_path = Path(args.categories_out)
+    cat_path.parent.mkdir(parents=True, exist_ok=True)
+    cat_path.write_text(json.dumps(cat_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     status_dir = Path(args.status_dir)
     status_dir.mkdir(parents=True, exist_ok=True)
@@ -242,7 +318,8 @@ def main() -> int:
         json.dumps({"schemaVersion": 1, "label": "packs", "message": str(len(entries)), "color": "blue"}) + "\n",
         encoding="utf-8",
     )
-    print(f"wrote {out_path} entries={len(entries)} content_hash={snapshot['content_hash'][:12]} repos={len(repo_packs)}")
+    print(f"wrote {out_path} entries={len(entries)} content_hash={snapshot['content_hash'][:12]} repos={len(repo_packs)} categories={len(categories)}")
+    print(f"wrote {cat_path} categories={len(categories)}")
     return 0
 
 

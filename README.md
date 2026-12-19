@@ -9,6 +9,7 @@
 
 - 包仓库只需打 topic `jrmd-pack`，包放在 `packs/<目录>/pack.json`
 - 索引：`generated/packs.json`（条目带包目录哈希，客户端装完比对）
+- 分类索引：`generated/categories.json`（分类 -> 推荐安装父目录 / 包数 / 包列表；分类来自 manifest 的 `types`，缺省按 `runtime_kinds`、`provides` 槽位兜底）
 - 收录状态：`status/<owner>__<repo>.json`，给包仓库 README 做徽章
 - 流水线：`.github/workflows/catalog.yml`（本仓 push / 每 6 小时 / 手动）
 
