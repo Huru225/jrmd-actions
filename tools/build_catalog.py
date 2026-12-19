@@ -3,6 +3,7 @@
 
 本仓只存信息，不打包、不存任何二进制：
 - 包目录内容哈希（dir_hash）与宿主 PackValidate.compute_installed_hash 同口径，客户端装完比对。
+- 包根 .jrmdignore 命中的文件不进哈希、不参与树校验（与宿主同一套匹配规则）。
 - 没声明 release_artifacts 的包给 codeload 整仓快照候选（commit 钉死，装时切出包目录）。
 - 声明了 release_artifacts 的包，产物在作者仓库的 Release 里，这里只展开 URL 并抓 sha256。
 """
@@ -23,6 +24,7 @@ SCHEMA = 1
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$")
 SCAN_SKIP_DIRS = {".git", ".godot", "builds", "logs", "node_modules", "generated", "addons", "tools", ".staging"}
 PACK_SKIP_DIRS = {".godot", "__pycache__", "node_modules", ".git", ".staging"}
+IGNORE_FILE = ".jrmdignore"
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 与 GitHub 单文件硬限一致
 TYPE_LABELS = {
     "stage": "舞台", "character": "角色", "effect": "特效", "ui": "界面",
@@ -87,17 +89,123 @@ def build_categories(entries: list[dict]) -> list[dict]:
     return cats
 
 
+def _ignore_glob_to_regex(pattern: str) -> str:
+    out = []
+    i = 0
+    n = len(pattern)
+    while i < n:
+        c = pattern[i]
+        if c == "*":
+            if i + 1 < n and pattern[i + 1] == "*":
+                i += 2
+                if i < n and pattern[i] == "/":
+                    out.append("(?:.*/)?")
+                    i += 1
+                else:
+                    out.append(".*")
+            else:
+                out.append("[^/]*")
+                i += 1
+        elif c == "?":
+            out.append("[^/]")
+            i += 1
+        elif c in ".+^${}()|[]":
+            out.append("\\" + c)
+            i += 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def load_ignore_rules(root: Path) -> list[dict]:
+    p = root / IGNORE_FILE
+    if not p.is_file():
+        return []
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    rules = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        negated = line.startswith("!")
+        if negated:
+            line = line[1:].strip()
+        if not line:
+            continue
+        line = line.replace("\\", "/")
+        dir_only = line.endswith("/")
+        line = line.rstrip("/")
+        if not line:
+            continue
+        anchored = line.startswith("/") or "/" in line
+        if line.startswith("/"):
+            line = line[1:]
+        if not line:
+            continue
+        body = _ignore_glob_to_regex(line)
+        prefix = "^" if anchored else "(?:^|/)"
+        try:
+            rules.append({
+                "negated": negated,
+                "dir_only": dir_only,
+                "any": re.compile(prefix + body + r"(?:/.*)?$"),
+                "exact": re.compile(prefix + body + r"$"),
+            })
+        except re.error:
+            continue
+    return rules
+
+
+def _ignore_rule_matches(rule: dict, rel: str, is_dir: bool) -> bool:
+    if rule["dir_only"]:
+        if is_dir and rule["exact"].search(rel) is not None:
+            return True
+        anc = ""
+        for part in rel.split("/")[:-1]:
+            anc = part if not anc else anc + "/" + part
+            if rule["exact"].search(anc) is not None:
+                return True
+        return False
+    return rule["any"].search(rel) is not None
+
+
+def is_ignored(rules: list[dict], rel: str, is_dir: bool = False) -> bool:
+    if not rules:
+        return False
+    path = rel.replace("\\", "/")
+    while path.startswith("./"):
+        path = path[2:]
+    path = path.lstrip("/")
+    while path.endswith("/"):
+        path = path[:-1]
+    if not path or path in (IGNORE_FILE, "pack.json"):
+        return False
+    ignored = False
+    for rule in rules:
+        if _ignore_rule_matches(rule, path, is_dir):
+            ignored = not rule["negated"]
+    return ignored
+
+
 def dir_hash(root: Path) -> str:
     """相对路径 + 字节，排除 .uid/.import；顺序必须与宿主 walk_files 一致（排序后拼）。"""
+    rules = load_ignore_rules(root)
     rels = []
     for base, dirs, files in os.walk(root, followlinks=False):
         base_path = Path(base)
         dirs[:] = sorted(d for d in dirs if d not in PACK_SKIP_DIRS and not (base_path / d).is_symlink())
         for name in files:
             p = base_path / name
+            rel = p.relative_to(root).as_posix()
+            if is_ignored(rules, rel, False):
+                continue
             if p.suffix.lower() in (".uid", ".import"):
                 continue
-            rels.append(p.relative_to(root).as_posix())
+            rels.append(rel)
     h = hashlib.sha256()
     for rel in sorted(rels):
         h.update((rel + "\n").encode("utf-8"))
@@ -120,17 +228,24 @@ def find_pack_dirs(repo_root: Path) -> list[Path]:
 
 
 def check_pack_tree(pack_dir: Path) -> None:
+    rules = load_ignore_rules(pack_dir)
     for base, dirs, files in os.walk(pack_dir, followlinks=False):
         base_path = Path(base)
         for d in dirs:
+            rel_d = (base_path / d).relative_to(pack_dir).as_posix()
+            if is_ignored(rules, rel_d, True):
+                continue
             if (base_path / d).is_symlink():
-                raise ValueError(f"不允许符号链接目录 {d}")
+                raise ValueError(f"不允许符号链接目录 {rel_d}")
         for name in files:
             p = base_path / name
+            rel = p.relative_to(pack_dir).as_posix()
+            if is_ignored(rules, rel, False):
+                continue
             if p.is_symlink():
-                raise ValueError(f"不允许符号链接 {p.relative_to(pack_dir).as_posix()}")
+                raise ValueError(f"不允许符号链接 {rel}")
             if p.stat().st_size > MAX_FILE_BYTES:
-                raise ValueError(f"文件超过 50MB 上限 {p.relative_to(pack_dir).as_posix()}")
+                raise ValueError(f"文件超过 50MB 上限 {rel}")
 
 
 def github_json(url: str, token: str) -> dict:

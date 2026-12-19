@@ -8,7 +8,7 @@
 [![packs](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FHuru225%2Fjrmd-actions%2Fmain%2Fstatus%2Ftotal.json)](generated/packs.json)
 
 - 包仓库只需打 topic `jrmd-pack`，包放在 `packs/<目录>/pack.json`
-- 索引：`generated/packs.json`（条目带包目录哈希，客户端装完比对）
+- 索引：`generated/packs.json`（条目带包目录哈希，客户端装完比对；包根 `.jrmdignore` 命中的文件不参与哈希与校验，语法类似 `.gitignore` 子集）
 - 分类索引：`generated/categories.json`（分类 -> 推荐安装父目录 / 包数 / 包列表；分类来自 manifest 的 `types`，缺省按 `runtime_kinds`、`provides` 槽位兜底）
 - 收录状态：`status/<owner>__<repo>.json`，给包仓库 README 做徽章
 - 流水线：`.github/workflows/catalog.yml`（本仓 push / 每 6 小时 / 手动）
