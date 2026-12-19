@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 sources.json 里的仓库浅克隆到 --dest，并写回 commit 信息。"""
+"""把 sources.json 里的仓库克隆到 --dest，并写回 commit 信息；保留完整历史供按目录取最后提交时间。"""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ def main() -> int:
             shutil.rmtree(dest)
         url = f"https://github.com/{repo}.git"
         res = subprocess.run(
-            ["git", "clone", "--quiet", "--depth", "1", "--branch", branch, url, str(dest)],
+            ["git", "clone", "--quiet", "--single-branch", "--branch", branch, url, str(dest)],
             env=env, capture_output=True, text=True,
         )
         if res.returncode != 0:
