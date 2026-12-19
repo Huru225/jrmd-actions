@@ -1,11 +1,14 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-19T12:38:32Z",
-  "content_hash": "4886aa47a42b1e44fd7e6360f97f2ce94ec72542e6983572a59cf92e7c318895",
+  "collected_at": "2026-12-19T13:55:45Z",
+  "content_hash": "60d62449d3e9562d0c27eb820105df87d6b3897f146460ceb9092f985b240155",
   "categories": [
     {
       "id": "stage",
       "label": "舞台",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "舞台",
       "recommended_parent": "res://stages",
       "count": 1,
       "packs": [
@@ -13,8 +16,23 @@
       ]
     },
     {
-      "id": "block",
-      "label": "积木",
+      "id": "character",
+      "label": "人物",
+      "parent": "entity",
+      "parent_label": "实体",
+      "path_label": "实体 / 人物",
+      "recommended_parent": "res://content/entities",
+      "count": 1,
+      "packs": [
+        "huru_entity:daliwang"
+      ]
+    },
+    {
+      "id": "plugin",
+      "label": "插件",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "插件",
       "recommended_parent": "res://plugins",
       "count": 1,
       "packs": [

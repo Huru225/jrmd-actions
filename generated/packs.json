@@ -1,13 +1,16 @@
 {
   "schema": 1,
-  "run_id": "50488350492",
-  "content_hash": "f213560864fca961552f0181c5d2c456a630d0b836cd62c76f86cdc27369cf87",
-  "collected_at": "2026-12-19T12:38:32Z",
+  "run_id": "50495689936",
+  "content_hash": "002124545824cf3cb9b2173841ad6575497d0323146b693b43b0b2e89b2feba7",
+  "collected_at": "2026-12-19T13:55:45Z",
   "snapshot_commit": "",
   "categories": [
     {
       "id": "stage",
       "label": "舞台",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "舞台",
       "recommended_parent": "res://stages",
       "count": 1,
       "packs": [
@@ -15,8 +18,23 @@
       ]
     },
     {
-      "id": "block",
-      "label": "积木",
+      "id": "character",
+      "label": "人物",
+      "parent": "entity",
+      "parent_label": "实体",
+      "path_label": "实体 / 人物",
+      "recommended_parent": "res://content/entities",
+      "count": 1,
+      "packs": [
+        "huru_entity:daliwang"
+      ]
+    },
+    {
+      "id": "plugin",
+      "label": "插件",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "插件",
       "recommended_parent": "res://plugins",
       "count": 1,
       "packs": [
@@ -30,12 +48,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_settlement",
-      "ref": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "ref": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
       "version_code": 2,
       "version_name": "1.0.1",
       "version": "1.0.1",
-      "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "source_updated_at": "2026-12-19T21:48:24+08:00",
+      "source_commit": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
       "sha256": "8c70082247b7e92ad9b86b04698b2dd438e7d9445274653a75ea42d57d591973",
       "manifest": {
         "id": "huru:settlement",
@@ -66,7 +84,50 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_id": "huru_entity:daliwang",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/daliwang",
+      "ref": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-19T21:48:24+08:00",
+      "source_commit": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
+      "sha256": "d90f8707e74bd538f891eda10acfa6d576f590461b858d09b9ebb2f304c89d78",
+      "manifest": {
+        "id": "huru_entity:daliwang",
+        "name": "大力王",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "大力王角色包",
+        "abi": 1,
+        "format": 1,
+        "types": [
+          "character"
+        ],
+        "icon": "portraits/icon_idle.png",
+        "market": {
+          "cover": "portraits/icon_idle.png"
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
           "sha256": "",
           "size": 0
         }
@@ -78,12 +139,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/huru_duel",
-      "ref": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "ref": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
-      "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+      "source_updated_at": "2026-12-19T21:48:24+08:00",
+      "source_commit": "04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
       "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
       "manifest": {
         "id": "huru_stage:duel",
@@ -123,7 +184,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/00d35baa009ddc88e1fca8b35ef0c93b909237c3",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/04a16bd63cc339d779bc2744e5e5cb28ba793cc9",
           "sha256": "",
           "size": 0
         }
