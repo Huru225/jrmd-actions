@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-20T04:55:46Z",
-  "content_hash": "60d62449d3e9562d0c27eb820105df87d6b3897f146460ceb9092f985b240155",
+  "collected_at": "2026-12-20T12:09:39Z",
+  "content_hash": "83567c8495b501da88402bb13339b22bcec435216a2bf7f17ab7c04098d9514c",
   "categories": [
     {
       "id": "stage",
@@ -25,6 +25,18 @@
       "count": 1,
       "packs": [
         "huru_entity:daliwang"
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "音频",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "音频",
+      "recommended_parent": "res://plugins",
+      "count": 1,
+      "packs": [
+        "huru_audio:sfx_common"
       ]
     },
     {

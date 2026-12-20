@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "50583224257",
-  "content_hash": "27a49c09c252d12705049add56ed8a74532c5584d9f12a7e737036f132dfd195",
-  "collected_at": "2026-12-20T04:55:46Z",
+  "run_id": "50623196174",
+  "content_hash": "4fa330bb434b00cd61ecf5058a3aeff119d139a4774ac2eddae934bb7f16a89b",
+  "collected_at": "2026-12-20T12:09:39Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -30,6 +30,18 @@
       ]
     },
     {
+      "id": "audio",
+      "label": "音频",
+      "parent": "",
+      "parent_label": "",
+      "path_label": "音频",
+      "recommended_parent": "res://plugins",
+      "count": 1,
+      "packs": [
+        "huru_audio:sfx_common"
+      ]
+    },
+    {
       "id": "plugin",
       "label": "插件",
       "parent": "",
@@ -47,26 +59,26 @@
       "pack_id": "huru:settlement",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
-      "path": "packs/huru_settlement",
-      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
-      "version_code": 2,
-      "version_name": "1.0.1",
-      "version": "1.0.1",
-      "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
-      "sha256": "8c70082247b7e92ad9b86b04698b2dd438e7d9445274653a75ea42d57d591973",
+      "path": "packs/settlement",
+      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "version_code": 3,
+      "version_name": "1.0.2",
+      "version": "1.0.2",
+      "source_updated_at": "2026-12-20T13:57:05+08:00",
+      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
       "manifest": {
         "id": "huru:settlement",
         "name": "自定义结算",
         "authors": [
           "Huru225"
         ],
-        "version_code": 2,
-        "version_name": "1.0.1",
+        "version_code": 3,
+        "version_name": "1.0.2",
         "description": "任意时刻直接结算本回合",
         "abi": 1,
         "types": [
-          "block"
+          "plugin"
         ],
         "provides": {
           "huru:settle_round": {
@@ -84,7 +96,44 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_id": "huru_audio:sfx_common",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/sfx_common",
+      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-20T19:52:42+08:00",
+      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "sha256": "f681a19b3f599cb187375b847a0c1bf15cf26947b6d67b57bf6cbc14fad5ac02",
+      "manifest": {
+        "id": "huru_audio:sfx_common",
+        "name": "通用打击音效",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "通用音效",
+        "types": [
+          "audio"
+        ],
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
           "sha256": "",
           "size": 0
         }
@@ -96,12 +145,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/daliwang",
-      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
+      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-20T01:53:25+08:00",
-      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
+      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
       "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
       "manifest": {
         "id": "huru_entity:daliwang",
@@ -127,7 +176,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
           "sha256": "",
           "size": 0
         }
@@ -138,13 +187,13 @@
       "pack_id": "huru_stage:duel",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
-      "path": "packs/huru_duel",
-      "ref": "ffebeab0a33763218568afdbc00fc526fdb5b406",
+      "path": "packs/stage_duel",
+      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
-      "source_updated_at": "2026-12-19T19:58:40+08:00",
-      "source_commit": "ffebeab0a33763218568afdbc00fc526fdb5b406",
+      "source_updated_at": "2026-12-20T13:40:23+08:00",
+      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
       "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
       "manifest": {
         "id": "huru_stage:duel",
@@ -184,7 +233,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/ffebeab0a33763218568afdbc00fc526fdb5b406",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
           "sha256": "",
           "size": 0
         }
