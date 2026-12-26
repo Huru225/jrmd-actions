@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "52001452530",
-  "content_hash": "4d52a6a7b09c0edcdc193eb3cb56a5b43af03b153c174f6ff2f5ca07248894fc",
-  "collected_at": "2026-12-26T20:05:31Z",
+  "run_id": "52003747495",
+  "content_hash": "b363dc1f3a45bf327416786ac5f3574a0902c45094d0dae1af37a84e925f8d5f",
+  "collected_at": "2026-12-26T20:24:21Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -14,8 +14,8 @@
       "recommended_parent": "res://stages",
       "count": 2,
       "packs": [
-        "cuicuisha:loguetown",
-        "huru_stage:duel"
+        "Huru225/jrmd-packs:packs/stage_duel",
+        "haohaoxuexi131/jrmd-loguetown:packs/cuicuisha__loguetown"
       ]
     },
     {
@@ -27,7 +27,7 @@
       "recommended_parent": "res://content/entities",
       "count": 1,
       "packs": [
-        "huru_entity:daliwang"
+        "Huru225/jrmd-packs:packs/daliwang"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "recommended_parent": "res://plugins",
       "count": 1,
       "packs": [
-        "huru_audio:sfx_common"
+        "Huru225/jrmd-packs:packs/sfx_common"
       ]
     },
     {
@@ -51,12 +51,202 @@
       "recommended_parent": "res://plugins",
       "count": 1,
       "packs": [
-        "huru:settlement"
+        "Huru225/jrmd-packs:packs/settlement"
       ]
     }
   ],
   "entries": [
     {
+      "pack_key": "Huru225/jrmd-packs:packs/daliwang",
+      "pack_id": "huru_entity:daliwang",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/daliwang",
+      "ref": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-20T01:53:25+08:00",
+      "source_commit": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
+      "manifest": {
+        "id": "huru_entity:daliwang",
+        "name": "大力王",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "大力王人物包",
+        "abi": 1,
+        "format": 1,
+        "types": [
+          "character"
+        ],
+        "icon": "portraits/icon_idle.png",
+        "market": {
+          "cover": "portraits/icon_idle.png"
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/d36cc7481184589a0c7cd81efc787bff910bad1d",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_key": "Huru225/jrmd-packs:packs/settlement",
+      "pack_id": "huru:settlement",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/settlement",
+      "ref": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "version_code": 3,
+      "version_name": "1.0.2",
+      "version": "1.0.2",
+      "source_updated_at": "2026-12-20T13:57:05+08:00",
+      "source_commit": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
+      "manifest": {
+        "id": "huru:settlement",
+        "name": "自定义结算",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 3,
+        "version_name": "1.0.2",
+        "description": "任意时刻直接结算本回合",
+        "abi": 1,
+        "types": [
+          "plugin"
+        ],
+        "provides": {
+          "huru:settle_round": {
+            "slot": "block",
+            "path": "blocks/settle_round.gd"
+          },
+          "huru:round_settled": {
+            "slot": "block",
+            "path": "blocks/round_settled.gd"
+          }
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/d36cc7481184589a0c7cd81efc787bff910bad1d",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_key": "Huru225/jrmd-packs:packs/sfx_common",
+      "pack_id": "huru_audio:sfx_common",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/sfx_common",
+      "ref": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-20T19:52:42+08:00",
+      "source_commit": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "sha256": "f681a19b3f599cb187375b847a0c1bf15cf26947b6d67b57bf6cbc14fad5ac02",
+      "manifest": {
+        "id": "huru_audio:sfx_common",
+        "name": "通用打击音效",
+        "authors": [
+          "Huru225"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "通用音效",
+        "types": [
+          "audio"
+        ],
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/d36cc7481184589a0c7cd81efc787bff910bad1d",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_key": "Huru225/jrmd-packs:packs/stage_duel",
+      "pack_id": "huru_stage:duel",
+      "provider": "github",
+      "repo": "Huru225/jrmd-packs",
+      "path": "packs/stage_duel",
+      "ref": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "version_code": 3,
+      "version_name": "1.0.2",
+      "version": "1.0.2",
+      "source_updated_at": "2026-12-20T13:40:23+08:00",
+      "source_commit": "d36cc7481184589a0c7cd81efc787bff910bad1d",
+      "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
+      "manifest": {
+        "id": "huru_stage:duel",
+        "name": "决斗场",
+        "authors": [
+          "Huru225"
+        ],
+        "credits": [
+          {
+            "name": "KiHan",
+            "role": "场景素材原作"
+          },
+          {
+            "name": "Huru225",
+            "role": "移植与封装"
+          }
+        ],
+        "version_code": 3,
+        "version_name": "1.0.2",
+        "description": "KiHan 经典舞台",
+        "abi": 1,
+        "types": [
+          "stage"
+        ],
+        "market": {
+          "cover": "bg.png"
+        },
+        "provides": {
+          "huru_stage:duel_stage": {
+            "slot": "stage",
+            "path": "duel.tscn"
+          }
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/d36cc7481184589a0c7cd81efc787bff910bad1d",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
+      "pack_key": "haohaoxuexi131/jrmd-loguetown:packs/cuicuisha__loguetown",
       "pack_id": "cuicuisha:loguetown",
       "provider": "github",
       "repo": "haohaoxuexi131/jrmd-loguetown",
@@ -100,191 +290,6 @@
         {
           "kind": "codeload",
           "url": "https://codeload.github.com/haohaoxuexi131/jrmd-loguetown/zip/06ceaa429e5fc0ff4b3f611dcebccd4186e5ead0",
-          "sha256": "",
-          "size": 0
-        }
-      ],
-      "page_url": ""
-    },
-    {
-      "pack_id": "huru:settlement",
-      "provider": "github",
-      "repo": "Huru225/jrmd-packs",
-      "path": "packs/settlement",
-      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "version_code": 3,
-      "version_name": "1.0.2",
-      "version": "1.0.2",
-      "source_updated_at": "2026-12-20T13:57:05+08:00",
-      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
-      "manifest": {
-        "id": "huru:settlement",
-        "name": "自定义结算",
-        "authors": [
-          "Huru225"
-        ],
-        "version_code": 3,
-        "version_name": "1.0.2",
-        "description": "任意时刻直接结算本回合",
-        "abi": 1,
-        "types": [
-          "plugin"
-        ],
-        "provides": {
-          "huru:settle_round": {
-            "slot": "block",
-            "path": "blocks/settle_round.gd"
-          },
-          "huru:round_settled": {
-            "slot": "block",
-            "path": "blocks/round_settled.gd"
-          }
-        },
-        "optional": true
-      },
-      "release_artifacts": {},
-      "downloads": [
-        {
-          "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
-          "sha256": "",
-          "size": 0
-        }
-      ],
-      "page_url": ""
-    },
-    {
-      "pack_id": "huru_audio:sfx_common",
-      "provider": "github",
-      "repo": "Huru225/jrmd-packs",
-      "path": "packs/sfx_common",
-      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-20T19:52:42+08:00",
-      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "sha256": "f681a19b3f599cb187375b847a0c1bf15cf26947b6d67b57bf6cbc14fad5ac02",
-      "manifest": {
-        "id": "huru_audio:sfx_common",
-        "name": "通用打击音效",
-        "authors": [
-          "Huru225"
-        ],
-        "version_code": 1,
-        "version_name": "1.0.0",
-        "description": "通用音效",
-        "types": [
-          "audio"
-        ],
-        "optional": true
-      },
-      "release_artifacts": {},
-      "downloads": [
-        {
-          "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
-          "sha256": "",
-          "size": 0
-        }
-      ],
-      "page_url": ""
-    },
-    {
-      "pack_id": "huru_entity:daliwang",
-      "provider": "github",
-      "repo": "Huru225/jrmd-packs",
-      "path": "packs/daliwang",
-      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-20T01:53:25+08:00",
-      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
-      "manifest": {
-        "id": "huru_entity:daliwang",
-        "name": "大力王",
-        "authors": [
-          "Huru225"
-        ],
-        "version_code": 1,
-        "version_name": "1.0.0",
-        "description": "大力王人物包",
-        "abi": 1,
-        "format": 1,
-        "types": [
-          "character"
-        ],
-        "icon": "portraits/icon_idle.png",
-        "market": {
-          "cover": "portraits/icon_idle.png"
-        },
-        "optional": true
-      },
-      "release_artifacts": {},
-      "downloads": [
-        {
-          "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
-          "sha256": "",
-          "size": 0
-        }
-      ],
-      "page_url": ""
-    },
-    {
-      "pack_id": "huru_stage:duel",
-      "provider": "github",
-      "repo": "Huru225/jrmd-packs",
-      "path": "packs/stage_duel",
-      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "version_code": 3,
-      "version_name": "1.0.2",
-      "version": "1.0.2",
-      "source_updated_at": "2026-12-20T13:40:23+08:00",
-      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
-      "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
-      "manifest": {
-        "id": "huru_stage:duel",
-        "name": "决斗场",
-        "authors": [
-          "Huru225"
-        ],
-        "credits": [
-          {
-            "name": "KiHan",
-            "role": "场景素材原作"
-          },
-          {
-            "name": "Huru225",
-            "role": "移植与封装"
-          }
-        ],
-        "version_code": 3,
-        "version_name": "1.0.2",
-        "description": "KiHan 经典舞台",
-        "abi": 1,
-        "types": [
-          "stage"
-        ],
-        "market": {
-          "cover": "bg.png"
-        },
-        "provides": {
-          "huru_stage:duel_stage": {
-            "slot": "stage",
-            "path": "duel.tscn"
-          }
-        },
-        "optional": true
-      },
-      "release_artifacts": {},
-      "downloads": [
-        {
-          "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
           "sha256": "",
           "size": 0
         }
