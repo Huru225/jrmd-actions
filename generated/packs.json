@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "50623196174",
-  "content_hash": "4fa330bb434b00cd61ecf5058a3aeff119d139a4774ac2eddae934bb7f16a89b",
-  "collected_at": "2026-12-20T12:09:39Z",
+  "run_id": "52001452530",
+  "content_hash": "4d52a6a7b09c0edcdc193eb3cb56a5b43af03b153c174f6ff2f5ca07248894fc",
+  "collected_at": "2026-12-26T20:05:31Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -12,8 +12,9 @@
       "parent_label": "",
       "path_label": "舞台",
       "recommended_parent": "res://stages",
-      "count": 1,
+      "count": 2,
       "packs": [
+        "cuicuisha:loguetown",
         "huru_stage:duel"
       ]
     },
@@ -56,16 +57,66 @@
   ],
   "entries": [
     {
+      "pack_id": "cuicuisha:loguetown",
+      "provider": "github",
+      "repo": "haohaoxuexi131/jrmd-loguetown",
+      "path": "packs/cuicuisha__loguetown",
+      "ref": "06ceaa429e5fc0ff4b3f611dcebccd4186e5ead0",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "version": "1.0.0",
+      "source_updated_at": "2026-12-26T12:55:43+08:00",
+      "source_commit": "06ceaa429e5fc0ff4b3f611dcebccd4186e5ead0",
+      "sha256": "5b234bd1b92cc48d6cb080f1896eb6c963f689437b8d2c4e75f97fa7256526e2",
+      "manifest": {
+        "id": "cuicuisha:loguetown",
+        "name": "罗格镇",
+        "authors": [
+          "脆脆莎"
+        ],
+        "version_code": 1,
+        "version_name": "1.0.0",
+        "description": "阴云下的罗格镇广场。镜头随对战左右移动，保留原场景的云层、薄雾、海鸥、广场人群和石板地面。纯舞台，不替换角色、操作或界面。",
+        "abi": 1,
+        "types": [
+          "stage"
+        ],
+        "market": {
+          "cover": "cover.png"
+        },
+        "provides": {
+          "cuicuisha:loguetown_stage": {
+            "slot": "stage",
+            "path": "logue_town.tscn"
+          }
+        },
+        "path_aliases": {
+          "res://stages/cuicuisha__loguetown/": "cuicuisha:loguetown"
+        },
+        "optional": true
+      },
+      "release_artifacts": {},
+      "downloads": [
+        {
+          "kind": "codeload",
+          "url": "https://codeload.github.com/haohaoxuexi131/jrmd-loguetown/zip/06ceaa429e5fc0ff4b3f611dcebccd4186e5ead0",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "page_url": ""
+    },
+    {
       "pack_id": "huru:settlement",
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/settlement",
-      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-20T13:57:05+08:00",
-      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
       "manifest": {
         "id": "huru:settlement",
@@ -96,7 +147,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
           "sha256": "",
           "size": 0
         }
@@ -108,12 +159,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/sfx_common",
-      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-20T19:52:42+08:00",
-      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "sha256": "f681a19b3f599cb187375b847a0c1bf15cf26947b6d67b57bf6cbc14fad5ac02",
       "manifest": {
         "id": "huru_audio:sfx_common",
@@ -133,7 +184,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
           "sha256": "",
           "size": 0
         }
@@ -145,12 +196,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/daliwang",
-      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-20T01:53:25+08:00",
-      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
       "manifest": {
         "id": "huru_entity:daliwang",
@@ -176,7 +227,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
           "sha256": "",
           "size": 0
         }
@@ -188,12 +239,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/stage_duel",
-      "ref": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "ref": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-20T13:40:23+08:00",
-      "source_commit": "2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+      "source_commit": "3ea433e727dd9b14da004904bea04dc0a10288de",
       "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
       "manifest": {
         "id": "huru_stage:duel",
@@ -233,7 +284,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/2cc6456fc3cbe5fb215ee595d02ebcf5ba7e877a",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/3ea433e727dd9b14da004904bea04dc0a10288de",
           "sha256": "",
           "size": 0
         }
