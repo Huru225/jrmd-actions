@@ -2,6 +2,8 @@
 """扫描 sources.json 里的包仓库，生成索引 generated/packs.json 与收录状态 status/。
 
 本仓只存信息，不打包、不存任何二进制：
+- 条目唯一标识是 pack_key（repo + 包目录在仓库内的相对路径，如 owner/repo:packs/foo）；
+  pack.json 的 id（pack_id）只是作者声明的元数据，允许重复，仅打 WARN，不中断构建。
 - 包目录内容哈希（dir_hash）与宿主 PackValidate.compute_installed_hash 同口径，客户端装完比对。
 - 包根 .jrmdignore 命中的文件不进哈希、不参与树校验（与宿主同一套匹配规则）。
 - 没声明 release_artifacts 的包给 codeload 整仓快照候选（commit 钉死，装时切出包目录）。
@@ -70,11 +72,16 @@ def types_from_manifest(manifest: dict) -> list[str]:
     return out or ["other"]
 
 
+def pack_key_for(repo: str, rel_dir: str) -> str:
+    """索引内唯一标识：repo + 包目录在仓库内的相对路径（冒号分隔）。"""
+    return f"{repo}:{rel_dir}"
+
+
 def build_categories(entries: list[dict]) -> list[dict]:
     by_id: dict[str, set[str]] = {}
     for e in entries:
         for cid in types_from_manifest(e.get("manifest", {})):
-            by_id.setdefault(cid, set()).add(str(e["pack_id"]))
+            by_id.setdefault(cid, set()).add(str(e["pack_key"]))
     order = {cid: i for i, cid in enumerate(TYPE_ORDER)}
 
     def label(cid: str) -> str:
@@ -354,6 +361,7 @@ def main() -> int:
     errors: list[str] = []
     entries = []
     seen_ids: dict[str, str] = {}
+    seen_keys: set[str] = set()
     repo_packs: dict[str, list[str]] = {}
     folder_times: dict[tuple[str, str], str] = {}
     for src in sources:
@@ -376,10 +384,15 @@ def main() -> int:
                 code = manifest.get("version_code")
                 if not isinstance(code, int) or isinstance(code, bool) or code <= 0:
                     raise ValueError(f"version_code 必须是正整数：{code!r}")
-                if pack_id in seen_ids:
-                    raise ValueError(f"包 id 重复：{pack_id}（{seen_ids[pack_id]} 与 {repo}/{rel_dir}）")
                 check_pack_tree(pack_dir)
-                seen_ids[pack_id] = f"{repo}/{rel_dir}"
+                key = pack_key_for(repo, rel_dir)
+                if key in seen_keys:
+                    raise ValueError(f"包目录重复：{key}")
+                if pack_id in seen_ids:
+                    print(f"WARN 包 id 重复：{pack_id}（{seen_ids[pack_id]} 与 {key}）；按 repo+path 分别收录", file=sys.stderr)
+                else:
+                    seen_ids[pack_id] = key
+                seen_keys.add(key)
                 content_sha = dir_hash(pack_dir)
                 commit = str(src.get("commit", ""))
                 time_key = (repo, rel_dir)
@@ -408,6 +421,7 @@ def main() -> int:
                     downloads = []
                     errors.append(f"{repo}/{rel_dir}: 没有可用的下载来源（无 release_artifacts，commit 也不是哈希）")
                 entries.append({
+                    "pack_key": key,
                     "pack_id": pack_id,
                     "provider": "github",
                     "repo": repo,
@@ -424,7 +438,7 @@ def main() -> int:
                     "downloads": downloads,
                     "page_url": "",
                 })
-                repo_packs[repo].append(pack_id)
+                repo_packs[repo].append(key)
             except Exception as e:
                 errors.append(f"{repo}/{rel_dir}: {e}")
     if errors:
@@ -432,7 +446,7 @@ def main() -> int:
             print(f"ERROR {e}", file=sys.stderr)
         return 1
 
-    entries.sort(key=lambda e: (e["pack_id"], e["version_code"]))
+    entries.sort(key=lambda e: (e["pack_key"], e["version_code"]))
     categories = build_categories(entries)
     canonical = json.dumps(entries, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     collected_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
