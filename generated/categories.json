@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T13:38:03Z",
-  "content_hash": "08d5305d521259b657615af1d42171bf50380ad4587f5788dde3c9380f518f4f",
+  "collected_at": "2026-12-31T13:48:35Z",
+  "content_hash": "51709680cb9d0cd73e4ad7d3d36639974451b2d678d8f89d9a2141e336992d11",
   "categories": [
     {
       "id": "stage",
@@ -53,12 +53,12 @@
       ]
     },
     {
-      "id": "audio",
-      "label": "音频",
-      "parent": "",
-      "parent_label": "",
-      "path_label": "音频",
-      "recommended_parent": "res://plugins",
+      "id": "sound",
+      "label": "音效",
+      "parent": "audio",
+      "parent_label": "音频",
+      "path_label": "音频 / 音效",
+      "recommended_parent": "res://content/audio/sound",
       "count": 1,
       "packs": [
         "Huru225/jrmd-packs:packs/sfx_common"
