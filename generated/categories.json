@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T06:14:55Z",
-  "content_hash": "2b8f427ebc5800a01ac89848d173fa5ffff2e9da0f4e3efc1bc61a3799d63d72",
+  "collected_at": "2026-12-31T10:40:11Z",
+  "content_hash": "ef32dd7e16c13c161ba0ed9a49089b98906dc6d5c25f896aa591ca21bd613ab2",
   "categories": [
     {
       "id": "stage",
@@ -35,9 +35,10 @@
       "parent_label": "",
       "path_label": "音频",
       "recommended_parent": "res://plugins",
-      "count": 1,
+      "count": 2,
       "packs": [
-        "Huru225/jrmd-packs:packs/sfx_common"
+        "Huru225/jrmd-packs:packs/sfx_common",
+        "Huru225/jrmd-packs:packs/voice_hashirama"
       ]
     },
     {
