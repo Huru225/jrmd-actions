@@ -37,7 +37,7 @@ TYPE_LABELS = {
 TYPE_PARENTS = {"character": "entity", "scroll": "entity", "summon": "entity", "voice": "audio"}
 TYPE_ORDER = list(TYPE_LABELS)
 TYPE_INSTALL_PARENTS = {
-    "stage": "res://stages",
+    "stage": "res://content/stages",
     "character": "res://content/entities",
     "scroll": "res://content/entities",
     "summon": "res://content/entities",
