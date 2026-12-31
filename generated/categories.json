@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T12:58:39Z",
-  "content_hash": "26dc0a34eb6e7a3620a4eb15931b165e88b32cc075ca3d989d783f8a40dcbe72",
+  "collected_at": "2026-12-31T13:03:48Z",
+  "content_hash": "e9faacfb28866ed19d5b5ac484b443bbb78472bc778bdffa03cf078cde4f7622",
   "categories": [
     {
       "id": "stage",
@@ -9,7 +9,7 @@
       "parent": "",
       "parent_label": "",
       "path_label": "舞台",
-      "recommended_parent": "res://stages",
+      "recommended_parent": "res://content/stages",
       "count": 2,
       "packs": [
         "Huru225/jrmd-packs:packs/stage_duel",
