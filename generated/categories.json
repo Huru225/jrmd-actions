@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T11:14:25Z",
-  "content_hash": "ef32dd7e16c13c161ba0ed9a49089b98906dc6d5c25f896aa591ca21bd613ab2",
+  "collected_at": "2026-12-31T11:16:02Z",
+  "content_hash": "83da6101d03c6a168e9bf2304f175bfcde191033d5c189724d403626474c9476",
   "categories": [
     {
       "id": "stage",
@@ -35,9 +35,20 @@
       "parent_label": "",
       "path_label": "音频",
       "recommended_parent": "res://plugins",
-      "count": 2,
+      "count": 1,
       "packs": [
-        "Huru225/jrmd-packs:packs/sfx_common",
+        "Huru225/jrmd-packs:packs/sfx_common"
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "语音播报",
+      "parent": "audio",
+      "parent_label": "音频",
+      "path_label": "音频 / 语音播报",
+      "recommended_parent": "res://content/audio/voice_announcement",
+      "count": 1,
+      "packs": [
         "Huru225/jrmd-packs:packs/voice_hashirama"
       ]
     },

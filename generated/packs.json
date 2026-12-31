@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "52954472285",
-  "content_hash": "be85e99c6ef49380a4c0e592fe99f67e9c0781ae19f36c86a47e4e8dda1d19e8",
-  "collected_at": "2026-12-31T11:14:25Z",
+  "run_id": "52954699083",
+  "content_hash": "6ad31767bd0381627682a1384ef5eb9cdcfbd8a01be7d5822d47211982b8f29c",
+  "collected_at": "2026-12-31T11:16:02Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -37,9 +37,20 @@
       "parent_label": "",
       "path_label": "音频",
       "recommended_parent": "res://plugins",
-      "count": 2,
+      "count": 1,
       "packs": [
-        "Huru225/jrmd-packs:packs/sfx_common",
+        "Huru225/jrmd-packs:packs/sfx_common"
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "语音播报",
+      "parent": "audio",
+      "parent_label": "音频",
+      "path_label": "音频 / 语音播报",
+      "recommended_parent": "res://content/audio/voice_announcement",
+      "count": 1,
+      "packs": [
         "Huru225/jrmd-packs:packs/voice_hashirama"
       ]
     },
@@ -63,12 +74,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/daliwang",
-      "ref": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "ref": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-20T01:53:25+08:00",
-      "source_commit": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "source_commit": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
       "manifest": {
         "id": "huru_entity:daliwang",
@@ -94,7 +105,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/852bef213635e1b7397a7084b468299f0f23dd24",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/b911ce719eb42f81f950f09a6d4c2fbbfe416031",
           "sha256": "",
           "size": 0
         }
@@ -107,12 +118,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/settlement",
-      "ref": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "ref": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-20T13:57:05+08:00",
-      "source_commit": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "source_commit": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
       "manifest": {
         "id": "huru:settlement",
@@ -143,7 +154,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/852bef213635e1b7397a7084b468299f0f23dd24",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/b911ce719eb42f81f950f09a6d4c2fbbfe416031",
           "sha256": "",
           "size": 0
         }
@@ -156,12 +167,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/sfx_common",
-      "ref": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "ref": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-27T04:45:01+08:00",
-      "source_commit": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "source_commit": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "sha256": "dec079b442cfb184faaf55d1aea434db53356a5d0b9dfcc575ecc9e69448569b",
       "manifest": {
         "id": "huru_audio:sfx_common",
@@ -181,7 +192,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/852bef213635e1b7397a7084b468299f0f23dd24",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/b911ce719eb42f81f950f09a6d4c2fbbfe416031",
           "sha256": "",
           "size": 0
         }
@@ -194,12 +205,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/stage_duel",
-      "ref": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "ref": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-20T13:40:23+08:00",
-      "source_commit": "852bef213635e1b7397a7084b468299f0f23dd24",
+      "source_commit": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
       "sha256": "8ee93a3b4e4b7b730f2fd2a0049aeebe8d4fc48e7067a8b797774e08d8a2f7ef",
       "manifest": {
         "id": "huru_stage:duel",
@@ -239,7 +250,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/852bef213635e1b7397a7084b468299f0f23dd24",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/b911ce719eb42f81f950f09a6d4c2fbbfe416031",
           "sha256": "",
           "size": 0
         }
@@ -252,13 +263,13 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/voice_hashirama",
-      "ref": "852bef213635e1b7397a7084b468299f0f23dd24",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-31T18:39:41+08:00",
-      "source_commit": "852bef213635e1b7397a7084b468299f0f23dd24",
-      "sha256": "1b074a185244332e78c8bee36542bb5e312c2c936161998b1a034bf841037c19",
+      "ref": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
+      "version_code": 2,
+      "version_name": "1.0.1",
+      "version": "1.0.1",
+      "source_updated_at": "2026-12-31T19:14:45+08:00",
+      "source_commit": "b911ce719eb42f81f950f09a6d4c2fbbfe416031",
+      "sha256": "d78413af0704138a798edf0b05ffdf3b7021e6b348a60b19d860bd3352aafb04",
       "manifest": {
         "id": "huru_audio:voice_hashirama",
         "name": "千手柱间语音播报",
@@ -275,11 +286,11 @@
             "role": "整理封装"
           }
         ],
-        "version_code": 1,
-        "version_name": "1.0.0",
+        "version_code": 2,
+        "version_name": "1.0.1",
         "description": "千手柱间对局语音播报：回合提示、战斗开始、胜负与加载完成（11 个事件，13 条语音）",
         "types": [
-          "audio"
+          "voice"
         ],
         "optional": true
       },
@@ -287,7 +298,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/852bef213635e1b7397a7084b468299f0f23dd24",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/b911ce719eb42f81f950f09a6d4c2fbbfe416031",
           "sha256": "",
           "size": 0
         }
