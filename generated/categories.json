@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T11:16:02Z",
-  "content_hash": "83da6101d03c6a168e9bf2304f175bfcde191033d5c189724d403626474c9476",
+  "collected_at": "2026-12-31T12:57:27Z",
+  "content_hash": "26dc0a34eb6e7a3620a4eb15931b165e88b32cc075ca3d989d783f8a40dcbe72",
   "categories": [
     {
       "id": "stage",
@@ -26,6 +26,30 @@
       "count": 1,
       "packs": [
         "Huru225/jrmd-packs:packs/daliwang"
+      ]
+    },
+    {
+      "id": "scroll",
+      "label": "秘卷",
+      "parent": "entity",
+      "parent_label": "实体",
+      "path_label": "实体 / 秘卷",
+      "recommended_parent": "res://content/entities",
+      "count": 1,
+      "packs": [
+        "Huru225/jrmd-packs:packs/jieshu_san"
+      ]
+    },
+    {
+      "id": "summon",
+      "label": "通灵",
+      "parent": "entity",
+      "parent_label": "实体",
+      "path_label": "实体 / 通灵",
+      "recommended_parent": "res://content/entities",
+      "count": 1,
+      "packs": [
+        "Huru225/jrmd-packs:packs/dayun_zhongka"
       ]
     },
     {
