@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-31T13:03:48Z",
-  "content_hash": "e9faacfb28866ed19d5b5ac484b443bbb78472bc778bdffa03cf078cde4f7622",
+  "collected_at": "2026-12-31T13:38:03Z",
+  "content_hash": "08d5305d521259b657615af1d42171bf50380ad4587f5788dde3c9380f518f4f",
   "categories": [
     {
       "id": "stage",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "id": "voice",
+      "id": "voice_announcement",
       "label": "语音播报",
       "parent": "audio",
       "parent_label": "音频",
