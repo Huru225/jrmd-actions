@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "run_id": "52982799276",
-  "content_hash": "8dd090a699913be03d260b5913a06ebf56d1a08cdf2ccac705b57f54074287cc",
-  "collected_at": "2026-12-31T14:35:08Z",
+  "run_id": "52985692353",
+  "content_hash": "74a7fd37d6218f0f3951cff24b6847718643d6862740a7486ec9b0acd0c2af23",
+  "collected_at": "2026-12-31T14:55:03Z",
   "snapshot_commit": "",
   "categories": [
     {
@@ -98,27 +98,30 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/daliwang",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-20T01:53:25+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
-      "sha256": "629e5a59f10803e1e45cb5e601d78a58fa7abc8e133662ff41edc008d030a097",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
+      "version_code": 2,
+      "version_name": "1.0.1",
+      "version": "1.0.1",
+      "source_updated_at": "2026-12-31T22:53:53+08:00",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
+      "sha256": "b2ad5be689e26475428c901b8f5a85e46f35f104bfbb52a09d8c8cdb561dc4b8",
       "manifest": {
         "id": "huru_entity:daliwang",
         "name": "大力王",
         "authors": [
           "Huru225"
         ],
-        "version_code": 1,
-        "version_name": "1.0.0",
+        "version_code": 2,
+        "version_name": "1.0.1",
         "description": "大力王人物包",
         "abi": 1,
         "format": 1,
         "types": [
           "character"
         ],
+        "path_aliases": {
+          "res://content/entities/Daliwang/": "huru_entity:daliwang"
+        },
         "icon": "portraits/icon_idle.png",
         "market": {
           "cover": "portraits/icon_idle.png"
@@ -129,7 +132,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -142,12 +145,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/dayun_zhongka",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "version_code": 1,
       "version_name": "1.0.0",
       "version": "1.0.0",
       "source_updated_at": "2026-12-31T20:56:46+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "sha256": "0adbaaebbcdd268d52b018a61abd5b610f642f755a986cc26b8ed3bfb3107d37",
       "manifest": {
         "id": "huru_entity:dayun_zhongka",
@@ -173,7 +176,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -186,27 +189,30 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/jieshu_san",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
-      "version_code": 1,
-      "version_name": "1.0.0",
-      "version": "1.0.0",
-      "source_updated_at": "2026-12-31T20:56:46+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
-      "sha256": "1be0640e1769846843467e822b903fe633af80a4b28d5b20de572cb3b611fae2",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
+      "version_code": 2,
+      "version_name": "1.0.1",
+      "version": "1.0.1",
+      "source_updated_at": "2026-12-31T22:53:53+08:00",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
+      "sha256": "dd6c29920fef6d74b5ec712cd09a7c80153bd324af0cb1f1268bc0991d844ad2",
       "manifest": {
         "id": "huru_entity:jieshu_san",
         "name": "解术·散",
         "authors": [
           "Huru225"
         ],
-        "version_code": 1,
-        "version_name": "1.0.0",
-        "description": "秘卷：解术·散（放出两段冲击，击退并造成伤害，自带打击特效）",
+        "version_code": 2,
+        "version_name": "1.0.1",
+        "description": "秘卷：解术·散",
         "abi": 1,
         "format": 1,
         "types": [
           "scroll"
         ],
+        "path_aliases": {
+          "res://content/entities/解术_散/": "huru_entity:jieshu_san"
+        },
         "icon": "portraits/icon_idle.png",
         "market": {
           "cover": "portraits/icon_idle.png"
@@ -217,7 +223,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -230,12 +236,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/settlement",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-20T13:57:05+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "sha256": "1243e8817c628496855f79bf55fa3ada7b89075b7ddf8d9b18f7434e301536da",
       "manifest": {
         "id": "huru:settlement",
@@ -266,7 +272,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -279,12 +285,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/sfx_common",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "version_code": 3,
       "version_name": "1.2.0",
       "version": "1.2.0",
       "source_updated_at": "2026-12-31T21:48:14+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "sha256": "10e2e4547676dce3bc94d1753eef8a60a498ceba10d72b238f897690257ae32c",
       "manifest": {
         "id": "huru_audio:sfx_common",
@@ -304,7 +310,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -317,12 +323,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/stage_duel",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "version_code": 4,
       "version_name": "1.0.3",
       "version": "1.0.3",
       "source_updated_at": "2026-12-31T21:03:15+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "sha256": "ab927119d71dae6b159afc2a463a960c5c935390faf1bf7139e14b3e7d0ee246",
       "manifest": {
         "id": "huru_stage:duel",
@@ -362,7 +368,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
@@ -375,12 +381,12 @@
       "provider": "github",
       "repo": "Huru225/jrmd-packs",
       "path": "packs/voice_hashirama",
-      "ref": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "ref": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "version_code": 3,
       "version_name": "1.0.2",
       "version": "1.0.2",
       "source_updated_at": "2026-12-31T21:37:28+08:00",
-      "source_commit": "5f18c36e38b33b900b98fb37c39eb1c58145341c",
+      "source_commit": "8881201787ad2769da914ddd89d2b6c00b93a22c",
       "sha256": "63eb43bb5a7a8a39fa8ef611106b383a58fa03ec47c34de97b9192b891f3292b",
       "manifest": {
         "id": "huru_audio:voice_hashirama",
@@ -410,7 +416,7 @@
       "downloads": [
         {
           "kind": "codeload",
-          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/5f18c36e38b33b900b98fb37c39eb1c58145341c",
+          "url": "https://codeload.github.com/Huru225/jrmd-packs/zip/8881201787ad2769da914ddd89d2b6c00b93a22c",
           "sha256": "",
           "size": 0
         }
