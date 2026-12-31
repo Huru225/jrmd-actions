@@ -31,17 +31,22 @@ IGNORE_FILE = ".jrmdignore"
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 与 GitHub 单文件硬限一致
 TYPE_LABELS = {
     "stage": "舞台", "entity": "实体", "character": "人物", "scroll": "秘卷", "summon": "通灵", "effect": "特效", "ui": "界面",
-    "audio": "音频", "voice": "语音播报", "component": "组件", "plugin": "插件",
+    "audio": "音频", "music": "音乐", "voice_announcement": "语音播报", "voice": "语音包", "component": "组件", "plugin": "插件",
     "rules": "规则", "tool": "工具", "content": "内容", "other": "其他",
 }
-TYPE_PARENTS = {"character": "entity", "scroll": "entity", "summon": "entity", "voice": "audio"}
+TYPE_PARENTS = {
+    "character": "entity", "scroll": "entity", "summon": "entity",
+    "music": "audio", "voice_announcement": "audio", "voice": "audio",
+}
 TYPE_ORDER = list(TYPE_LABELS)
 TYPE_INSTALL_PARENTS = {
     "stage": "res://content/stages",
     "character": "res://content/entities",
     "scroll": "res://content/entities",
     "summon": "res://content/entities",
-    "voice": "res://content/audio/voice_announcement",
+    "music": "res://content/audio/music",
+    "voice_announcement": "res://content/audio/voice_announcement",
+    "voice": "res://content/audio/voice",
 }
 DEFAULT_INSTALL_PARENT = "res://plugins"
 TYPE_TOKEN_RE = re.compile(r"^[a-z0-9_.-]{1,64}$")
